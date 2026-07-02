@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaShield — The 3-Minute Fix for Hard Water Damage | Shower Filter</title>
+<style>
+/* ========== RESET & BASE ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --aqua:#0891B2;--aqua-light:#22D3EE;--aqua-dark:#0E7490;
+  --coral:#F97373;--coral-light:#FDA4AF;--coral-bright:#EF4444;
+  --cream:#F0F9FA;--cream-warm:#E0F2FE;
+  --white:#FFFFFF;--off-white:#F8FAFC;
+  --text:#0F172A;--text-light:#475569;--text-muted:#94A3B8;
+  --border:#CBD5E1;--border-light:#E2E8F0;
+  --green:#10B981;--green-dark:#059669;
+  --shadow-sm:0 1px 3px rgba(15,23,42,0.06);
+  --shadow:0 4px 16px rgba(15,23,42,0.08);
+  --shadow-lg:0 12px 40px rgba(15,23,42,0.12);
+  --radius-sm:6px;--radius:10px;--radius-lg:16px;--radius-xl:24px;
+  --font-display:'Georgia',serif;--font-body:system-ui,-apple-system,sans-serif;
+  --max-w:1040px;--max-w-narrow:680px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--aqua-dark);text-decoration:none}
+h1,h2,h3{font-family:var(--font-display);line-height:1.25}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem)}
+h2{font-size:clamp(1.3rem,3.2vw,1.7rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.2rem)}
+
+/* ========== UTILITIES ========== */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+.container-narrow{max-width:var(--max-w-narrow);margin:0 auto;padding:0 20px}
+.text-center{text-align:center}
+.badge{display:inline-block;background:var(--aqua);color:var(--white);padding:5px 16px;border-radius:20px;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase}
+.price{font-family:var(--font-display)}
+.strikethrough{text-decoration:line-through;color:var(--text-muted)}
+.highlight{background:linear-gradient(180deg,transparent 60%,rgba(34,211,238,0.25) 60%)}
+.section{padding:clamp(2rem,6vw,4.5rem) 0}
+
+/* ========== HEADER ========== */
+.header{background:var(--white);border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:var(--max-w);margin:0 auto}
+.logo{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--aqua-dark);display:flex;align-items:center;gap:8px}
+.logo-icon{font-size:1.6rem}
+.trust-bar{display:flex;align-items:center;gap:14px;font-size:0.85rem;color:var(--text-light)}
+.trust-bar span{display:flex;align-items:center;gap:5px}
+.stars{color:#F59E0B}
+
+/* ========== FUNNEL STEPS ========== */
+.funnel-step{display:none}
+.funnel-step.active{display:block;animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ========== STEP INDICATOR ========== */
+.step-indicator{display:flex;justify-content:center;gap:8px;padding:20px 0 0}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all 0.3s}
+.step-dot.active{background:var(--aqua);width:30px;border-radius:20px}
+.step-dot.done{background:var(--aqua-light)}
+
+/* ========== HERO / LANDING ========== */
+.hero{background:linear-gradient(180deg,var(--cream) 0%,var(--white) 100%);padding:clamp(2rem,6vw,4rem) 0 3rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3rem);align-items:center}
+.hero-eyebrow{font-size:0.85rem;font-weight:600;color:var(--coral-bright);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px}
+.hero-title{font-size:clamp(1.5rem,4vw,2.3rem);margin-bottom:16px;color:var(--text)}
+.hero-sub{font-size:1.05rem;color:var(--text-light);margin-bottom:24px;line-height:1.6}
+.hero-points{list-style:none;margin-bottom:28px}
+.hero-points li{padding:8px 0 8px 30px;position:relative;font-size:0.95rem;color:var(--text-light)}
+.hero-points li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700;font-size:1.1rem}
+.hero-img{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--white)}
+.hero-img svg{display:block;width:100%;height:auto}
+
+.btn{display:inline-block;padding:15px 38px;border-radius:var(--radius);font-weight:700;font-size:1.05rem;text-align:center;cursor:pointer;transition:all 0.2s;border:none;font-family:var(--font-body);letter-spacing:0.01em;text-decoration:none}
+.btn-primary{background:var(--coral-bright);color:var(--white);box-shadow:0 4px 14px rgba(239,68,68,0.3)}
+.btn-primary:hover{background:#DC2626;transform:translateY(-1px);box-shadow:0 6px 22px rgba(239,68,68,0.4)}
+.btn-lg{padding:18px 52px;font-size:1.15rem}
+.btn-full{width:100%}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text-light)}
+.btn-outline:hover{background:var(--cream)}
+
+.guarantee-badge{display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-muted);margin-top:16px}
+.guarantee-badge .icon{font-size:1.3rem}
+
+/* ========== CITATIONS BAR ========== */
+.citations{background:var(--off-white);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);padding:16px 0}
+.citations-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;font-size:0.8rem;color:var(--text-muted)}
+.citations-inner span{font-style:italic}
+
+/* ========== PROBLEM / STATS SECTION ========== */
+.problem-section{background:var(--white)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.stat-card{text-align:center;padding:28px 20px;background:var(--cream);border-radius:var(--radius-lg);border:1px solid var(--border-light)}
+.stat-number{font-family:var(--font-display);font-size:2.2rem;color:var(--coral-bright);font-weight:700}
+.stat-label{font-size:0.9rem;color:var(--text-light);margin-top:6px}
+
+/* ========== BEFORE/AFTER COMPARISON ========== */
+.compare-section{background:var(--cream)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:stretch}
+.compare-card{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);background:var(--white)}
+.compare-card-header{padding:14px 20px;font-weight:700;font-size:0.9rem;text-align:center;letter-spacing:0.03em;text-transform:uppercase}
+.compare-card-header.before{background:#F1F5F9;color:var(--text-muted)}
+.compare-card-header.after{background:#D1FAE5;color:var(--green-dark)}
+.compare-card-body{padding:24px 20px}
+.compare-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border-light)}
+.compare-row:last-child{border-bottom:none}
+.compare-icon{font-size:1.4rem;flex-shrink:0}
+.compare-label{font-size:0.9rem;color:var(--text);flex:1}
+.compare-status{font-weight:600;font-size:0.85rem}
+.compare-status.bad{color:var(--coral-bright)}
+.compare-status.good{color:var(--green)}
+
+/* ========== HOW IT WORKS ========== */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.how-card{text-align:center;padding:28px 18px;background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm)}
+.how-icon{font-size:2.6rem;margin-bottom:12px}
+.how-title{font-weight:700;font-size:0.95rem;margin-bottom:6px;color:var(--aqua-dark)}
+.how-desc{font-size:0.85rem;color:var(--text-light)}
+
+/* ========== TESTIMONIALS ========== */
+.testimonial-section{background:var(--off-white)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.testimonial-card{background:var(--white);padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow);border-top:3px solid var(--aqua)}
+.testimonial-text{font-size:0.95rem;color:var(--text);font-style:italic;margin-bottom:16px;line-height:1.65}
+.testimonial-author{font-weight:700;font-size:0.9rem;color:var(--aqua-dark)}
+.testimonial-detail{font-size:0.8rem;color:var(--text-muted)}
+.testimonial-stars{color:#F59E0B;margin-bottom:8px}
+
+/* ========== OFFER / CHECKOUT ========== */
+.offer-section{background:var(--white)}
+.offer-card{background:linear-gradient(135deg,var(--cream) 0%,var(--white) 100%);border:2px solid var(--aqua-light);border-radius:var(--radius-xl);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--shadow-lg)}
+.offer-header{text-align:center;margin-bottom:24px}
+.offer-price-block{text-align:center;margin-bottom:28px}
+.offer-price{font-size:3rem;font-family:var(--font-display);color:var(--coral-bright);font-weight:700}
+.offer-price-original{font-size:1.1rem;color:var(--text-muted);margin-bottom:4px}
+.offer-savings{display:inline-block;background:var(--green);color:var(--white);padding:3px 12px;border-radius:20px;font-size:0.8rem;font-weight:600}
+.whats-included{margin-bottom:28px}
+.whats-included h4{color:var(--aqua-dark);margin-bottom:12px;font-size:1rem}
+.whats-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.whats-list li{padding:5px 0 5px 22px;position:relative;font-size:0.9rem;color:var(--text)}
+.whats-list li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+
+/* ========== ORDER FORM ========== */
+.order-form{max-width:480px;margin:0 auto}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;color:var(--text)}
+.form-input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius);font-size:0.95rem;font-family:var(--font-body);transition:border-color 0.2s;background:var(--white)}
+.form-input:focus{outline:none;border-color:var(--aqua);box-shadow:0 0 0 3px rgba(8,145,178,0.12)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-input.error{border-color:var(--coral-bright)}
+.form-error{font-size:0.78rem;color:var(--coral-bright);margin-top:3px;display:none}
+.form-error.show{display:block}
+.payment-icons{display:flex;gap:8px;justify-content:center;margin:16px 0;font-size:0.8rem;color:var(--text-muted)}
+.payment-icons span{background:var(--cream);padding:6px 14px;border-radius:var(--radius-sm);font-weight:600}
+.secure-badge{text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px}
+.secure-badge .lock{color:var(--green)}
+
+/* ========== BUMP ========== */
+.bump-section{background:var(--cream)}
+.bump-card{border:2px dashed var(--coral-light);border-radius:var(--radius-lg);padding:24px;text-align:center;background:var(--white);max-width:520px;margin:0 auto;transition:all 0.2s;cursor:pointer}
+.bump-card.selected{border-style:solid;border-color:var(--coral-bright);background:rgba(249,115,115,0.03);box-shadow:0 0 0 4px rgba(249,115,115,0.08)}
+.bump-check{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.bump-checkbox{width:22px;height:22px;border:2px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:0.8rem;flex-shrink:0}
+.bump-card.selected .bump-checkbox{background:var(--coral-bright);border-color:var(--coral-bright);color:var(--white)}
+.bump-label{font-weight:700;font-size:1.05rem}
+.bump-price{font-family:var(--font-display);font-size:1.5rem;color:var(--coral-bright)}
+.bump-desc{font-size:0.9rem;color:var(--text-light);margin:8px 0 14px}
+.bump-badge{display:inline-block;background:var(--coral-bright);color:var(--white);padding:4px 14px;border-radius:20px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em}
+.bump-skip{text-align:center;margin-top:16px}
+.bump-skip a{color:var(--text-muted);font-size:0.9rem;text-decoration:underline;cursor:pointer}
+
+/* ========== UPSELL ========== */
+.upsell-section{background:var(--white)}
+.upsell-card{background:linear-gradient(135deg,#0E7490,#0891B2);border-radius:var(--radius-xl);padding:clamp(1.5rem,4vw,2.5rem);color:var(--white);text-align:center;max-width:600px;margin:0 auto;box-shadow:var(--shadow-lg)}
+.upsell-badge{display:inline-block;background:var(--coral-bright);color:var(--white);padding:6px 18px;border-radius:20px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:16px}
+.upsell-price{font-size:2.4rem;font-family:var(--font-display);color:var(--white);font-weight:700;margin:12px 0}
+.upsell-compare{font-size:1rem;color:rgba(255,255,255,0.65);margin-bottom:4px}
+.upsell-items{list-style:none;text-align:left;max-width:420px;margin:0 auto 24px}
+.upsell-items li{padding:7px 0 7px 26px;position:relative;font-size:0.9rem}
+.upsell-items li::before{content:'✓';position:absolute;left:0;color:var(--aqua-light)}
+.upsell-guarantee{font-size:0.85rem;color:rgba(255,255,255,0.75);margin-top:16px}
+.upsell-cta .btn{background:var(--white);color:var(--aqua-dark);font-weight:700}
+.upsell-cta .btn:hover{background:#E0F2FE}
+.upsell-skip{text-align:center;margin-top:20px}
+.upsell-skip a{color:rgba(255,255,255,0.65);font-size:0.9rem;text-decoration:underline;cursor:pointer}
+
+/* ========== THANK YOU ========== */
+.thankyou-section{min-height:65vh;display:flex;align-items:center;justify-content:center;background:var(--cream)}
+.thankyou-card{text-align:center;max-width:500px;padding:40px}
+.thankyou-icon{font-size:4rem;margin-bottom:16px}
+.thankyou-order{font-size:0.9rem;color:var(--text-muted);margin:12px 0 20px}
+.thankyou-next{background:var(--white);padding:20px;border-radius:var(--radius-lg);margin-top:24px;box-shadow:var(--shadow-sm);text-align:left}
+
+/* ========== FAQ ========== */
+.faq-section{background:var(--off-white)}
+.faq-item{margin-bottom:14px;background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border-light)}
+.faq-q{padding:16px 20px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:0.95rem;color:var(--text)}
+.faq-q:hover{color:var(--aqua-dark)}
+.faq-arrow{transition:transform 0.2s;font-size:0.8rem}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{padding:0 20px 16px;font-size:0.9rem;color:var(--text-light);display:none}
+.faq-item.open .faq-a{display:block}
+
+/* ========== FOOTER ========== */
+.footer{background:var(--text);color:rgba(255,255,255,0.6);padding:40px 0;font-size:0.85rem}
+.footer a{color:rgba(255,255,255,0.8)}
+.footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.footer p{margin-bottom:8px}
+
+/* ========== STICKY CTA (mobile) ========== */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--white);padding:12px 20px;box-shadow:0 -2px 12px rgba(0,0,0,0.1);z-index:99}
+.sticky-cta .btn{width:100%}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-img{order:-1;max-width:420px;margin:0 auto}
+  .compare-grid{grid-template-columns:1fr}
+  .whats-list{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .testimonial-grid{grid-template-columns:1fr}
+  .trust-bar{display:none}
+  .sticky-cta{display:block}
+  .citations-inner{flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .how-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .how-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .compare-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo"><span class="logo-icon">💧</span> AquaShield</div>
+    <div class="trust-bar">
+      <span class="stars">★★★★★</span>
+      <span>4.8/5 (3,100+ Reviews)</span>
+      <span>🔒 Secure Checkout</span>
+    </div>
+  </div>
+</header>
+
+<!-- STEP INDICATOR -->
+<div class="step-indicator container" id="stepIndicator">
+  <div class="step-dot active" data-step="0"></div>
+  <div class="step-dot" data-step="1"></div>
+  <div class="step-dot" data-step="2"></div>
+  <div class="step-dot" data-step="3"></div>
+  <div class="step-dot" data-step="4"></div>
+</div>
+
+<!-- ============ STEP 0: LANDING ============ -->
+<section class="funnel-step active" data-step="0">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">Your Shower Is Destroying Your Skin & Hair Routine</div>
+        <h1 class="hero-title">You Spend $300+ on Skincare Every Year.<br><span class="highlight">Your Water Is Wiping It Out in 10 Minutes.</span></h1>
+        <p class="hero-sub">You're not the problem. Hard water is — and 85% of US households have it. This $45 filter installs in 3 minutes without tools and changes everything.</p>
+        <ul class="hero-points">
+          <li>15-stage filtration with <strong>KDF-55 + Vitamin C</strong> — removes chlorine, heavy metals, and minerals that damage skin and hair</li>
+          <li>Installs in <strong>under 3 minutes</strong> with zero tools — renter-friendly, landlord-approved</li>
+          <li><strong>$0.50 per shower</strong> vs. $300/month in wasted skincare products</li>
+          <li>Free hard water test strip with every order — <strong>60-day money-back guarantee</strong></li>
+        </ul>
+        <a href="#offer" class="btn btn-primary btn-lg" onclick="goToStep(1)">Get AquaShield — $44.95 →</a>
+        <div class="guarantee-badge">
+          <span class="icon">🛡️</span> Free shipping · 60-day guarantee · Free hard water test strip
+        </div>
+      </div>
+      <div class="hero-img">
+        <!-- Before/After SVG: Hair & Skin -->
+        <svg viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#F0F9FA"/>
+              <stop offset="100%" style="stop-color:#FFFFFF"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="420" fill="url(#bgGrad)" rx="16"/>
+
+          <!-- LEFT: BEFORE -->
+          <text x="110" y="32" text-anchor="middle" fill="#94A3B8" font-size="13" font-weight="700" font-family="system-ui" letter-spacing="2">BEFORE</text>
+
+          <g transform="translate(25,48)">
+            <ellipse cx="90" cy="55" rx="50" ry="28" fill="#F8E5D0" stroke="#E8D0B8" stroke-width="1.5"/>
+            <!-- Dull, frizzy hair strands -->
+            <path d="M60,55 Q45,80 55,120 Q65,160 50,195" stroke="#A68A6B" stroke-width="2.5" fill="none" opacity="0.6"/>
+            <path d="M72,55 Q65,85 75,125 Q85,165 72,200" stroke="#B09878" stroke-width="2.5" fill="none" opacity="0.55"/>
+            <path d="M85,55 Q90,90 80,130 Q75,170 85,205" stroke="#A68A6B" stroke-width="2.5" fill="none" opacity="0.5"/>
+            <path d="M98,55 Q108,88 95,130 Q88,170 98,205" stroke="#B09878" stroke-width="2.5" fill="none" opacity="0.55"/>
+            <path d="M110,55 Q125,82 110,125 Q100,165 112,200" stroke="#A68A6B" stroke-width="2.5" fill="none" opacity="0.6"/>
+            <!-- Split ends -->
+            <path d="M50,195 Q42,208 38,215 M50,195 Q45,210 50,218" stroke="#C0A888" stroke-width="1.5" fill="none"/>
+            <path d="M85,205 Q78,218 75,225 M85,205 Q82,218 88,222" stroke="#C0A888" stroke-width="1.5" fill="none"/>
+            <text x="35" y="245" font-size="11" fill="#94A3B8" font-family="system-ui">Frizzy · Dull · Split Ends</text>
+            <circle cx="165" cy="130" r="16" fill="#EF4444" opacity="0.7"/>
+            <text x="160" y="135" fill="white" font-size="15" font-weight="bold" font-family="system-ui">✕</text>
+          </g>
+
+          <!-- Arrow -->
+          <text x="215" y="220" font-size="26" fill="#0891B2" font-family="system-ui">→</text>
+
+          <!-- RIGHT: AFTER -->
+          <text x="345" y="32" text-anchor="middle" fill="#059669" font-size="13" font-weight="700" font-family="system-ui" letter-spacing="2">AFTER</text>
+
+          <g transform="translate(260,48)">
+            <ellipse cx="90" cy="55" rx="50" ry="28" fill="#FDF0E0" stroke="#E8D0B8" stroke-width="1.5"/>
+            <!-- Smooth, glossy hair strands -->
+            <path d="M60,55 Q50,80 58,120 Q62,160 55,195" stroke="#6B4E3A" stroke-width="3.5" fill="none" opacity="0.9"/>
+            <path d="M72,55 Q68,85 75,125 Q78,165 72,200" stroke="#7B5E4A" stroke-width="3.5" fill="none" opacity="0.9"/>
+            <path d="M85,55 Q85,90 82,130 Q80,170 84,205" stroke="#6B4E3A" stroke-width="3.5" fill="none" opacity="0.9"/>
+            <path d="M98,55 Q100,88 96,130 Q94,170 97,205" stroke="#7B5E4A" stroke-width="3.5" fill="none" opacity="0.9"/>
+            <path d="M110,55 Q118,82 112,125 Q108,165 112,200" stroke="#6B4E3A" stroke-width="3.5" fill="none" opacity="0.9"/>
+            <!-- Shine/sparkles -->
+            <text x="68" y="145" font-size="14" fill="#22D3EE">✦</text>
+            <text x="102" y="160" font-size="10" fill="#22D3EE">✦</text>
+            <text x="58" y="180" font-size="11" fill="#F59E0B">✦</text>
+            <text x="108" y="135" font-size="9" fill="#22D3EE">✦</text>
+            <text x="90" y="195" font-size="8" fill="#F59E0B">✦</text>
+            <text x="30" y="245" font-size="11" fill="#059669" font-family="system-ui">Smooth · Shiny · Healthy</text>
+            <circle cx="165" cy="130" r="16" fill="#10B981" opacity="0.7"/>
+            <text x="159" y="135" fill="white" font-size="14" font-weight="bold" font-family="system-ui">✓</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Citations Bar -->
+  <div class="citations">
+    <div class="citations-inner container">
+      <span>USGS: 85% of US households have hard water</span>
+      <span>Grand View Research: $1.8B market by 2028 (7.2% CAGR)</span>
+      <span>J Invest Dermatol: Hard water linked to 27% increase in skin barrier disruption</span>
+    </div>
+  </div>
+
+  <!-- Problem / Stats -->
+  <div class="problem-section section">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom:32px">You're Not The Problem. Your Water Is.</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">85%</div>
+          <div class="stat-label">of US homes have hard water that damages hair and skin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$300+</div>
+          <div class="stat-label">average annual spend on skincare that hard water undermines</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">27%</div>
+          <div class="stat-label">increase in skin barrier disruption linked to hard water exposure</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$0.50</div>
+          <div class="stat-label">cost per shower with AquaShield over the filter's lifetime</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before/After Comparison Table -->
+  <div class="compare-section section">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom:28px">What Hard Water Is Doing to You vs. AquaShield</h2>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-card-header before">Without AquaShield</div>
+          <div class="compare-card-body">
+            <div class="compare-row">
+              <span class="compare-icon">💇</span>
+              <span class="compare-label">Hair texture</span>
+              <span class="compare-status bad">Straw-like, frizzy</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">💆</span>
+              <span class="compare-label">Scalp</span>
+              <span class="compare-status bad">Dry, itchy, flaky</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">🧴</span>
+              <span class="compare-label">Skincare absorption</span>
+              <span class="compare-status bad">Blocked by mineral buildup</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">🫧</span>
+              <span class="compare-label">Lather</span>
+              <span class="compare-status bad">Weak, uses 2x product</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">✨</span>
+              <span class="compare-label">Skin after shower</span>
+              <span class="compare-status bad">Tight, irritated</span>
+            </div>
+          </div>
+        </div>
+        <div class="compare-card">
+          <div class="compare-card-header after">With AquaShield</div>
+          <div class="compare-card-body">
+            <div class="compare-row">
+              <span class="compare-icon">💇</span>
+              <span class="compare-label">Hair texture</span>
+              <span class="compare-status good">Soft, manageable</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">💆</span>
+              <span class="compare-label">Scalp</span>
+              <span class="compare-status good">Hydrated, balanced</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">🧴</span>
+              <span class="compare-label">Skincare absorption</span>
+              <span class="compare-status good">Full, unobstructed</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">🫧</span>
+              <span class="compare-label">Lather</span>
+              <span class="compare-status good">Rich, uses less product</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-icon">✨</span>
+              <span class="compare-label">Skin after shower</span>
+              <span class="compare-status good">Soft, smooth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="section" style="background:var(--white)">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom:8px">3 Minutes. No Tools. Game-Changing Water.</h2>
+      <p class="text-center" style="color:var(--text-light);margin-bottom:36px">The 15-stage system that turns hard water into spa water — without a plumber or landlord's permission.</p>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-icon">🔩</div>
+          <div class="how-title">Unscrew & Screw On</div>
+          <div class="how-desc">Remove your existing shower head, screw on AquaShield, reattach shower head. Done in 3 minutes. No tools, no plumber.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">🧪</div>
+          <div class="how-title">15-Stage Filtration</div>
+          <div class="how-desc">KDF-55 removes chlorine & heavy metals. Vitamin C neutralizes chloramine. Ceramic balls soften. Activated carbon polishes.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">👁️</div>
+          <div class="how-title">See It Work</div>
+          <div class="how-desc">Transparent housing lets you watch your water go from brown to crystal clear. Replace the cartridge every 3 months.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">💧</div>
+          <div class="how-title">Feel the Difference</div>
+          <div class="how-desc">First shower: softer skin, more lather, smoother hair. Your stylist will notice. Your skin will thank you.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonial-section section">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom:32px">What People Are Saying</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"My stylist asked me point-blank: 'Do you have hard water?' That's when I knew it wasn't my $40 shampoo. Two weeks with AquaShield and my hair is completely different. Soft, shiny, and I'm using half the product."</p>
+          <div class="testimonial-author">Lauren M.</div>
+          <div class="testimonial-detail">Marketing Manager — Austin, TX</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"I rent, so a whole-house softener was out. This took literally 3 minutes to install — my landlord will never know. My eczema has calmed down so much. I actually enjoy showering now."</p>
+          <div class="testimonial-author">Sarah K.</div>
+          <div class="testimonial-detail">Renter — Phoenix, AZ</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The transparent housing is wild — you can see the water turn from brown to clear in real time. My wife's color-treated hair isn't fading anymore. Best $45 I've spent on our bathroom."</p>
+          <div class="testimonial-author">Mike R.</div>
+          <div class="testimonial-detail">Homeowner — Denver, CO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="section" style="background:var(--white);text-align:center">
+    <div class="container-narrow">
+      <h2 style="margin-bottom:12px">$0.50 Per Shower.<br><span class="highlight">Your Skin & Hair Routine Actually Works Now.</span></h2>
+      <p style="color:var(--text-light);margin-bottom:24px">$44.95 today. Free shipping. Free hard water test strip. 60 days to change your mind.</p>
+      <a href="#offer" class="btn btn-primary btn-lg" onclick="goToStep(1)">Get AquaShield — $44.95 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 1: OFFER / CHECKOUT ============ -->
+<section class="funnel-step" data-step="1" id="offer">
+  <div class="offer-section section">
+    <div class="container-narrow">
+      <h2 class="text-center" style="margin-bottom:24px">Your AquaShield System</h2>
+      <div class="offer-card">
+        <div class="offer-price-block">
+          <div class="offer-price-original"><span class="strikethrough">$69.95</span> <span class="offer-savings">SAVE 36%</span></div>
+          <div class="offer-price">$44.95</div>
+          <div style="font-size:0.9rem;color:var(--text-light)">+ Free Shipping + Free Hard Water Test Strip</div>
+        </div>
+        <div class="whats-included">
+          <h4>Everything Included:</h4>
+          <ul class="whats-list">
+            <li>AquaShield 15-Stage Filter Unit</li>
+            <li>KDF-55 + Vitamin C Cartridge</li>
+            <li>Choice: Chrome or Matte Black</li>
+            <li>Transparent Housing</li>
+            <li>Universal Fit (G1/2″ threads)</li>
+            <li>Teflon Tape (pre-installed)</li>
+            <li>Free Hard Water Test Strip</li>
+            <li>60-Day Money-Back Guarantee</li>
+          </ul>
+        </div>
+
+        <form class="order-form" id="checkoutForm" onsubmit="handleCheckout(event)">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="you@email.com" required>
+            <div class="form-error" id="emailError">Please enter a valid email</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name</label>
+              <input type="text" id="firstName" class="form-input" placeholder="Lauren" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name</label>
+              <input type="text" id="lastName" class="form-input" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="colorChoice">Color</label>
+            <select id="colorChoice" class="form-input" style="appearance:auto">
+              <option value="chrome">Chrome</option>
+              <option value="matte-black">Matte Black</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" class="form-input" placeholder="4242 4242 4242 4242" maxlength="19" required>
+            <div class="form-error" id="cardError">Please enter a valid card number</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="expiry">Expiry</label>
+              <input type="text" id="expiry" class="form-input" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cvc">CVC</label>
+              <input type="text" id="cvc" class="form-input" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="submitBtn">
+            Complete Order — $44.95
+          </button>
+          <div class="payment-icons">
+            <span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span>
+          </div>
+          <div class="secure-badge">
+            <span class="lock">🔒</span> 256-bit SSL encrypted. Your data is never stored.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 2: BUMP ============ -->
+<section class="funnel-step" data-step="2">
+  <div class="bump-section section">
+    <div class="container-narrow">
+      <h2 class="text-center" style="margin-bottom:8px">Your Filter is Reserved. One Quick Question...</h2>
+      <p class="text-center" style="color:var(--text-light);margin-bottom:24px">Most customers grab a spare set — here's why:</p>
+
+      <div class="bump-card selected" id="bumpCard" onclick="toggleBump()">
+        <div class="bump-check">
+          <div class="bump-checkbox">✓</div>
+          <span class="bump-label">Add Replacement Cartridge 3-Pack</span>
+        </div>
+        <div class="bump-badge">🔥 78% of Customers Add This</div>
+        <p class="bump-desc">9-month supply. Each cartridge lasts 3 months. Never wonder if it's time to replace — swap it seasonally. Ships free with your filter.</p>
+        <div style="margin-bottom:6px">
+          <span class="strikethrough" style="margin-right:8px">$34.95</span>
+          <span class="bump-price">$22.95</span>
+        </div>
+        <input type="hidden" id="bumpSelected" value="true">
+      </div>
+
+      <div class="bump-skip">
+        <a onclick="toggleBump();goToStep(3)">No thanks, I'll just take the filter →</a>
+      </div>
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-primary btn-lg" onclick="addBumpAndContinue()">
+          Yes, Add to My Order — <span id="bumpTotal">$67.90</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 3: UPSELL ============ -->
+<section class="funnel-step" data-step="3">
+  <div class="upsell-section section">
+    <div class="container-narrow">
+      <div class="upsell-card">
+        <div class="upsell-badge">🌟 Special One-Time Offer</div>
+        <h2 style="margin-bottom:8px">Upgrade to the Complete Shower Transformation System</h2>
+        <p style="margin-bottom:8px;opacity:0.9">Everything you're getting, plus 18 months of cartridges, a 7-mode rainfall shower head, and the full survival guide.</p>
+        <div class="upsell-compare"><span class="strikethrough">$217 value</span></div>
+        <div class="upsell-price">$119</div>
+        <p style="margin-bottom:16px;font-size:0.9rem;opacity:0.85">One-time payment. Free shipping. 60-day guarantee.</p>
+        <ul class="upsell-items">
+          <li>AquaShield 15-Stage Filter (what you're getting)</li>
+          <li>Replacement Cartridge 3-Pack (your bump item)</li>
+          <li><strong>18-Month Cartridge Supply</strong> — 6 total cartridges</li>
+          <li><strong>7-Mode Rainfall Shower Head</strong></li>
+          <li><strong>Hard Water Survival Guide</strong> — digital + printed</li>
+          <li><strong>Premium Microfiber Hair Towel</strong></li>
+          <li><strong>5 Hard Water Test Strips</strong></li>
+        </ul>
+        <div class="upsell-cta">
+          <button class="btn btn-lg" onclick="acceptUpsell()" style="background:var(--white);color:var(--aqua-dark);font-weight:700">
+            Yes — Upgrade My Order
+          </button>
+        </div>
+        <div class="upsell-guarantee">
+          🛡️ Same 60-day guarantee applies. Love it or your money back.
+        </div>
+      </div>
+      <div class="upsell-skip">
+        <a onclick="skipUpsell()">No thanks, I'll stick with my current order →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 4: THANK YOU ============ -->
+<section class="funnel-step" data-step="4">
+  <div class="thankyou-section section">
+    <div class="container-narrow">
+      <div class="thankyou-card">
+        <div class="thankyou-icon">🚿</div>
+        <h2>You're All Set!</h2>
+        <p style="color:var(--text-light);margin-top:8px">Your order has been confirmed and is being prepared for shipment.</p>
+        <div class="thankyou-order">
+          <strong>Order #AQ-<span id="orderNumber">----</span></strong><br>
+          <span id="orderSummary"></span>
+        </div>
+        <div class="thankyou-next">
+          <h3 style="margin-bottom:10px;color:var(--aqua-dark)">What Happens Next</h3>
+          <p style="font-size:0.9rem;color:var(--text-light)">
+            1. Confirmation email sent to your inbox<br>
+            2. Your AquaShield ships within 24 hours (free, 3-5 business days)<br>
+            3. Arrives with your free hard water test strip<br>
+            4. Install in 3 minutes — no tools needed<br>
+            5. First shower: feel the difference immediately
+          </p>
+        </div>
+        <p style="margin-top:20px;font-size:0.85rem;color:var(--text-muted)">
+          Questions? Reach us at <a href="mailto:help@getaquashield.com">help@getaquashield.com</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="faq-section section" id="faqSection">
+  <div class="container-narrow">
+    <h2 class="text-center" style="margin-bottom:24px">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Will this work in my apartment? I can't modify anything. <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">Absolutely. AquaShield screws on between your shower arm and shower head — just like a shower head change. No pipes, no wall modifications, no landlord permission needed. You unscrew your shower head, screw on the filter, reattach the shower head. 3 minutes. When you move out, unscrew it and take it with you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I know my water is actually hard? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">Every AquaShield ships with a free hard water test strip. But here are the telltale signs: white/chalky buildup on shower heads and faucets, soap that won't lather, hair that feels dry or straw-like after washing, skin that feels tight and itchy after a shower. 85% of US homes have hard water — odds are your shower is one of them.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How often do I replace the cartridge? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">Every 3 months (approximately 200 showers). The transparent housing makes it easy — when the filtration media darkens significantly, it's time. We recommend the seasonal swap method: change it at the start of each season (spring, summer, fall, winter). That's why the 3-pack is such a popular add-on — it covers you for 9 months.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does this actually soften water, or just filter it? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">AquaShield uses a combination approach: KDF-55 media removes chlorine, heavy metals (lead, mercury), and inhibits bacteria. Vitamin C neutralizes chloramine. Ceramic mineral balls condition the water to reduce scale buildup. Activated carbon removes odors and sediments. The result isn't the same as a whole-house salt-based softener (which you can't install in a rental anyway), but the water feels dramatically softer on skin and hair. The before/after is night and day.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What if it doesn't work for me? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">You have 60 days to try AquaShield risk-free. If you don't notice softer skin, smoother hair, better lather, and less chlorine smell — email us and we'll refund every penny. No return shipping costs, no hassles, no questions asked. You can even keep the filter. That's how confident we are that you'll feel the difference after one shower.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <p><strong style="color:white">AquaShield</strong></p>
+      <p>15-Stage KDF-55 + Vitamin C Shower Filtration. Made with certified materials.</p>
+    </div>
+    <div>
+      <p><a href="mailto:help@getaquashield.com">help@getaquashield.com</a></p>
+      <p>© 2026 AquaShield. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <button class="btn btn-primary" onclick="goToStep(1)">Get AquaShield — $44.95</button>
+</div>
+
+<script>
+// ========== STATE ==========
+let currentStep = 0;
+let bumpAdded = true;
+let upsellAccepted = false;
+
+// ========== NAVIGATION ==========
+function goToStep(step) {
+  document.querySelectorAll('.funnel-step').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector('.funnel-step[data-step="' + step + '"]');
+  if (target) {
+    target.classList.add('active');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  currentStep = step;
+  updateStepIndicator();
+  updateStickyCta();
+
+  const faq = document.getElementById('faqSection');
+  if (faq) faq.style.display = (step === 0) ? '' : 'none';
+}
+
+function updateStepIndicator() {
+  document.querySelectorAll('.step-dot').forEach(dot => {
+    const dotStep = parseInt(dot.dataset.step);
+    dot.classList.remove('active','done');
+    if (dotStep < currentStep) dot.classList.add('done');
+    if (dotStep === currentStep) dot.classList.add('active');
+  });
+}
+
+function updateStickyCta() {
+  const sticky = document.getElementById('stickyCta');
+  sticky.style.display = (currentStep === 0) ? 'block' : 'none';
+}
+
+// ========== CHECKOUT ==========
+function handleCheckout(e) {
+  e.preventDefault();
+  let valid = true;
+  const email = document.getElementById('email').value;
+  const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g,'');
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('emailError').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('emailError').classList.remove('show');
+  }
+
+  if (cardNumber.length < 13 || cardNumber.length > 19) {
+    document.getElementById('cardError').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('cardError').classList.remove('show');
+  }
+
+  if (!valid) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Processing...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    goToStep(2);
+    btn.textContent = 'Complete Order — $44.95';
+    btn.disabled = false;
+  }, 800);
+}
+
+document.getElementById('cardNumber').addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g,'');
+  val = val.replace(/(\d{4})(?=\d)/g,'$1 ');
+  e.target.value = val.substring(0,19);
+});
+
+document.getElementById('expiry').addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g,'');
+  if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2,4);
+  e.target.value = val.substring(0,5);
+});
+
+// ========== BUMP ==========
+function toggleBump() {
+  bumpAdded = !bumpAdded;
+  const card = document.getElementById('bumpCard');
+  const checkbox = card.querySelector('.bump-checkbox');
+  document.getElementById('bumpSelected').value = bumpAdded;
+
+  if (bumpAdded) {
+    card.classList.add('selected');
+    checkbox.textContent = '✓';
+    document.getElementById('bumpTotal').textContent = '$67.90';
+  } else {
+    card.classList.remove('selected');
+    checkbox.textContent = '';
+    document.getElementById('bumpTotal').textContent = '$44.95';
+  }
+}
+
+function addBumpAndContinue() {
+  bumpAdded = document.getElementById('bumpSelected').value === 'true';
+  goToStep(3);
+}
+
+// ========== UPSELL ==========
+function acceptUpsell() {
+  upsellAccepted = true;
+  goToStep(4);
+  showThankYou();
+}
+
+function skipUpsell() {
+  upsellAccepted = false;
+  goToStep(4);
+  showThankYou();
+}
+
+// ========== THANK YOU ==========
+function showThankYou() {
+  const orderNum = 'AQ-' + Math.random().toString(36).substring(2,8).toUpperCase();
+  document.getElementById('orderNumber').textContent = orderNum;
+
+  let summary = 'AquaShield Filter — $44.95';
+  if (bumpAdded) summary += '<br>+ Cartridge 3-Pack — $22.95';
+  if (upsellAccepted) summary = 'Complete Shower Transformation System — $119.00';
+  summary += '<br><strong>Total: ' + getTotal() + '</strong>';
+  document.getElementById('orderSummary').innerHTML = summary;
+}
+
+function getTotal() {
+  if (upsellAccepted) return '$119.00';
+  let total = 44.95;
+  if (bumpAdded) total += 22.95;
+  return '$' + total.toFixed(2);
+}
+
+// ========== FAQ ==========
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ========== SMOOTH SCROLL FOR HERO CTAs ==========
+document.querySelectorAll('a[href="#offer"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    goToStep(1);
+  });
+});
+
+updateStickyCta();
+</script>
+</body>
+</html>

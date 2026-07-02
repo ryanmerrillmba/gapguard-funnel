@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArchRelief Pro — Plantar Fasciitis Relief</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue:#2563eb;--blue-dark:#1d4ed8;--blue-light:#eff6ff;--blue-50:#dbeafe;
+    --green:#16a34a;--green-dark:#15803d;--red:#dc2626;--red-light:#fef2f2;
+    --white:#fff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+    --gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;
+    --gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+    --amber:#f59e0b;--amber-light:#fffbeb;--amber-border:#fde68a;
+    --radius:12px;--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+    --shadow-md:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);
+    --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);
+    --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--gray-800);background:var(--gray-50);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .container{max-width:640px;margin:0 auto;padding:16px}
+  .step{display:none;animation:fadeIn .35s ease}
+  .step.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  /* Cards */
+  .card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:16px}
+  .card-lg{padding:32px;box-shadow:var(--shadow-md)}
+
+  /* Typography */
+  h1{font-size:clamp(1.6rem,4vw,2rem);font-weight:800;color:var(--gray-900);line-height:1.25}
+  h2{font-size:clamp(1.3rem,3.5vw,1.6rem);font-weight:700;color:var(--gray-900);line-height:1.3}
+  h3{font-size:1.1rem;font-weight:700;color:var(--gray-800)}
+  .subtitle{color:var(--gray-500);font-size:.95rem}
+  .text-sm{font-size:.85rem;color:var(--gray-500)}
+  .text-xs{font-size:.75rem;color:var(--gray-400)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:10px;font-size:1.05rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:all .2s;width:100%;text-align:center}
+  .btn-primary{background:var(--blue);color:var(--white);box-shadow:0 2px 8px rgba(37,99,235,.3)}
+  .btn-primary:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 4px 14px rgba(37,99,235,.4)}
+  .btn-accent{background:var(--green);color:var(--white);box-shadow:0 2px 8px rgba(22,163,74,.3)}
+  .btn-accent:hover{background:var(--green-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--gray-600);border:1px solid var(--gray-300)}
+  .btn-ghost:hover{background:var(--gray-50)}
+  .btn-lg{padding:18px 32px;font-size:1.15rem}
+  .btn-pulse{animation:pulse 2s ease-in-out infinite}
+  .btn-arrow::after{content:'→';font-size:1.2rem}
+
+  /* Badges */
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:100px;font-size:.78rem;font-weight:600}
+  .badge-blue{background:var(--blue-50);color:var(--blue)}
+  .badge-green{background:#dcfce7;color:var(--green)}
+  .badge-amber{background:var(--amber-light);color:#92400e}
+  .badge-red{background:var(--red-light);color:var(--red)}
+
+  /* Hero section */
+  .hero-badge{margin-bottom:16px}
+  .hero-stats{display:flex;gap:24px;margin:20px 0;padding:16px 0;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200)}
+  .stat{text-align:center;flex:1}
+  .stat-value{font-size:1.5rem;font-weight:800;color:var(--blue);line-height:1.2}
+  .stat-label{font-size:.75rem;color:var(--gray-500);margin-top:2px}
+
+  /* Pain scale */
+  .pain-scale{display:flex;align-items:center;gap:12px;padding:16px;background:var(--gray-50);border-radius:var(--radius);margin:16px 0}
+  .pain-bar{flex:1;height:8px;border-radius:4px;background:linear-gradient(to right,#4ade80,#facc15,#f97316,#ef4444)}
+  .pain-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--gray-400);margin-top:4px}
+
+  /* Problem cards */
+  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .problem-card{background:var(--red-light);border:1px solid #fecaca;border-radius:10px;padding:14px;display:flex;align-items:flex-start;gap:10px}
+  .problem-card .icon{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+  .problem-card p{font-size:.85rem;color:var(--gray-700);line-height:1.4}
+
+  /* Solution */
+  .solution-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-100)}
+  .solution-item:last-child{border:none}
+  .solution-icon{width:36px;height:36px;border-radius:8px;background:var(--blue-50);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+  .solution-text h4{font-size:.95rem;font-weight:600;margin-bottom:2px}
+  .solution-text p{font-size:.82rem;color:var(--gray-500);line-height:1.4}
+
+  /* Trust */
+  .trust-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0;font-size:.8rem;color:var(--gray-500)}
+  .trust-row span{display:inline-flex;align-items:center;gap:4px}
+  .stars{color:#f59e0b;font-size:.9rem}
+
+  /* Product display */
+  .product-showcase{display:flex;gap:20px;align-items:center;margin:20px 0;padding:20px;background:var(--blue-light);border-radius:var(--radius);border:2px solid var(--blue-50)}
+  .product-img{width:120px;height:120px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:3rem;flex-shrink:0}
+  .product-details{flex:1}
+  .product-details h3{font-size:1.2rem;margin-bottom:4px}
+  .price-block{margin:12px 0}
+  .price{font-size:2rem;font-weight:800;color:var(--gray-900)}
+  .price-original{font-size:.9rem;color:var(--gray-400);text-decoration:line-through;margin-left:6px}
+  .price-save{font-size:.8rem;color:var(--green);font-weight:600;margin-top:2px}
+
+  /* Features checklist */
+  .checklist{list-style:none;margin:16px 0}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;font-size:.9rem;color:var(--gray-700)}
+  .checklist li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+
+  /* Guarantee */
+  .guarantee{display:flex;align-items:center;gap:12px;padding:14px;background:var(--amber-light);border:1px solid var(--amber-border);border-radius:10px;margin:16px 0;font-size:.88rem}
+  .guarantee-icon{font-size:1.5rem;flex-shrink:0}
+
+  /* Bump card */
+  .bump-card{border:2px dashed var(--gray-300);border-radius:var(--radius);padding:20px;margin:16px 0;cursor:pointer;transition:all .2s}
+  .bump-card.selected{border-color:var(--blue);background:var(--blue-light)}
+  .bump-card:hover{border-color:var(--gray-400)}
+  .bump-header{display:flex;align-items:center;justify-content:space-between}
+  .bump-checkbox{width:24px;height:24px;border:2px solid var(--gray-300);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .bump-card.selected .bump-checkbox{background:var(--blue);border-color:var(--blue);color:var(--white)}
+  .bump-body{display:flex;gap:14px;align-items:center;margin-top:12px}
+  .bump-img{width:64px;height:64px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+  .bump-info h4{font-size:.95rem;margin-bottom:2px}
+  .bump-price{font-size:1.1rem;font-weight:700;color:var(--green)}
+  .bump-save{font-size:.78rem;color:var(--gray-500)}
+
+  /* Upsell */
+  .upsell-comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .upsell-option{padding:20px;border-radius:var(--radius);text-align:center}
+  .upsell-option.basic{background:var(--gray-50);border:1px solid var(--gray-200)}
+  .upsell-option.complete{background:var(--blue-light);border:2px solid var(--blue);position:relative}
+  .upsell-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:var(--white);padding:4px 16px;border-radius:100px;font-size:.75rem;font-weight:700;white-space:nowrap}
+  .upsell-opt-price{font-size:1.8rem;font-weight:800;margin:8px 0}
+  .upsell-items{text-align:left;font-size:.8rem;margin-top:12px}
+  .upsell-items li{padding:4px 0;color:var(--gray-600)}
+
+  /* Checkout form */
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--gray-700);margin-bottom:6px}
+  .form-input{width:100%;padding:12px 16px;border:1.5px solid var(--gray-300);border-radius:10px;font-size:1rem;transition:border-color .2s}
+  .form-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-row-3{grid-template-columns:2fr 1fr 1fr}
+
+  /* Order summary */
+  .order-summary{border-top:1px solid var(--gray-200);padding-top:16px;margin-top:16px}
+  .order-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.9rem}
+  .order-total{font-size:1.2rem;font-weight:800;border-top:2px solid var(--gray-200);padding-top:12px;margin-top:8px}
+
+  /* Thank you */
+  .thank-you{text-align:center;padding:40px 20px}
+  .thank-icon{font-size:4rem;margin-bottom:16px}
+  .thank-you h1{margin-bottom:8px}
+  .thank-details{background:var(--gray-50);border-radius:var(--radius);padding:20px;text-align:left;margin:24px 0}
+  .thank-details .row{display:flex;justify-content:space-between;padding:8px 0;font-size:.9rem}
+
+  /* Testimonials */
+  .testimonial{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:12px 0}
+  .testimonial-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:var(--gray-500);flex-shrink:0}
+  .testimonial-name{font-weight:600;font-size:.9rem}
+  .testimonial-role{font-size:.78rem;color:var(--gray-500)}
+  .testimonial-text{font-size:.9rem;color:var(--gray-600);line-height:1.5;font-style:italic}
+
+  /* Progress bar */
+  .progress-bar{display:flex;gap:4px;margin-bottom:20px}
+  .progress-step{flex:1;height:4px;border-radius:2px;background:var(--gray-200);transition:background .3s}
+  .progress-step.done{background:var(--blue)}
+  .progress-step.active-step{background:var(--blue);animation:pulse 1.5s ease-in-out infinite}
+
+  /* Before/After */
+  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .ba-card{padding:16px;border-radius:var(--radius);text-align:center}
+  .ba-card.before{background:#fef2f2;border:1px solid #fecaca}
+  .ba-card.after{background:#f0fdf4;border:1px solid #bbf7d0}
+  .ba-card .ba-label{font-size:.8rem;font-weight:700;margin-bottom:4px}
+  .ba-card.before .ba-label{color:var(--red)}
+  .ba-card.after .ba-label{color:var(--green)}
+  .ba-card .ba-icon{font-size:2.5rem;margin:8px 0}
+  .ba-card .ba-desc{font-size:.8rem;color:var(--gray-600)}
+
+  /* Scarcity */
+  .scarcity-bar{background:var(--amber-light);border:1px solid var(--amber-border);border-radius:10px;padding:12px 16px;margin:12px 0;display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600}
+  .scarcity-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.5s ease-in-out infinite;flex-shrink:0}
+
+  /* Footer */
+  .footer{text-align:center;padding:32px 16px;font-size:.78rem;color:var(--gray-400)}
+  .footer a{color:var(--gray-400);text-decoration:underline}
+
+  /* Mobile */
+  @media(max-width:480px){
+    .problem-grid{grid-template-columns:1fr}
+    .hero-stats{gap:12px}
+    .stat-value{font-size:1.3rem}
+    .product-showcase{flex-direction:column;text-align:center}
+    .upsell-comparison{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .form-row-3{grid-template-columns:1fr 1fr}
+    .container{padding:12px}
+    .card{padding:18px}
+  }
+</style>
+</head>
+<body>
+<div class="container" id="app">
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar">
+    <div class="progress-step active-step"></div>
+    <div class="progress-step"></div>
+    <div class="progress-step"></div>
+    <div class="progress-step"></div>
+    <div class="progress-step"></div>
+  </div>
+
+  <!-- ==================== STEP 1: LANDING ==================== -->
+  <div class="step active" id="step-landing">
+    <div class="card-lg" style="margin-top:0">
+      <div class="hero-badge">
+        <span class="badge badge-blue">🩺 Clinically-Backed Foot Recovery</span>
+      </div>
+      <h1>The First 10 Steps of Your Day Shouldn't Feel Like Walking on Glass</h1>
+      <p class="subtitle" style="margin-top:12px">
+        2 million Americans found plantar fasciitis relief without surgery or expensive podiatrist visits. Here's the $39 system that leading podiatrists recommend trying first.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">2M+</div>
+          <div class="stat-label">Cases/Year in US</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">$400–5K</div>
+          <div class="stat-label">Professional Treatment Cost</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">6</div>
+          <div class="stat-label">PubMed Studies</div>
+        </div>
+      </div>
+
+      <div class="before-after">
+        <div class="ba-card before">
+          <div class="ba-label">BEFORE</div>
+          <div class="ba-icon">🔥</div>
+          <div class="ba-desc">Stabbing heel pain. Dreading every step. Ice packs at 6 AM.</div>
+        </div>
+        <div class="ba-card after">
+          <div class="ba-label">AFTER</div>
+          <div class="ba-icon">✨</div>
+          <div class="ba-desc">Walk pain-free. First morning steps feel normal. No more limping.</div>
+        </div>
+      </div>
+
+      <div class="pain-scale">
+        <div style="flex-shrink:0;font-weight:700;font-size:.85rem">Your Pain:</div>
+        <div>
+          <div class="pain-bar"></div>
+          <div class="pain-labels"><span>Mild</span><span>Moderate</span><span>Severe</span><span>Agony</span></div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:8px">Does This Sound Familiar?</h3>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <span class="icon">😣</span>
+          <p>First morning steps feel like stepping on a nail — every single day</p>
+        </div>
+        <div class="problem-card">
+          <span class="icon">🦶</span>
+          <p>Stabbing arch pain after standing or walking for more than 10 minutes</p>
+        </div>
+        <div class="problem-card">
+          <span class="icon">💸</span>
+          <p>Skipped the podiatrist because you can't justify $400+ for foot pain</p>
+        </div>
+        <div class="problem-card">
+          <span class="icon">😤</span>
+          <p>Already tried cheap drugstore insoles and night splints — nothing worked</p>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-weight:600;color:var(--gray-700);margin:20px 0">
+        You're not alone. And it's not your fault — most products treat symptoms, not the root cause.
+      </p>
+
+      <button class="btn btn-primary btn-lg btn-pulse btn-arrow" onclick="goToStep('offer')">
+        See the $39 Solution Podiatrists Recommend
+      </button>
+
+      <div class="trust-row" style="margin-top:16px">
+        <span class="stars">★★★★★</span>
+        <span>4.8/5 from 12,400+ reviews</span>
+        <span>•</span>
+        <span>🔄 90-Day Money-Back Guarantee</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p style="font-size:.85rem;color:var(--gray-600);margin-bottom:12px;font-weight:600">
+        📋 Backed by Research:
+      </p>
+      <p style="font-size:.82rem;color:var(--gray-500);line-height:1.5">
+        The American Academy of Family Physicians (AAFP) and British Journal of Sports Medicine (BJSM, 2021) confirm: arch-support orthoses combined with night splints is the preferred initial treatment protocol for plantar fasciitis — recommended <em>before</em> considering cortisone injections or surgery.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 2: OFFER ==================== -->
+  <div class="step" id="step-offer">
+    <div class="card-lg" style="margin-top:0">
+      <span class="badge badge-green" style="margin-bottom:12px">🎯 Limited Time Offer</span>
+      <h2>ArchRelief Pro Compression Socks</h2>
+      <p class="subtitle">The 2-minute morning routine that stops plantar fasciitis at its source</p>
+
+      <div class="product-showcase">
+        <div class="product-img">🧦</div>
+        <div class="product-details">
+          <h3>ArchRelief Pro — 2-Pair Pack</h3>
+          <p style="font-size:.85rem;color:var(--gray-500);margin-bottom:8px">
+            Copper-infused compression socks with targeted arch support
+          </p>
+          <div class="price-block">
+            <span class="price">$39.99</span>
+            <span class="price-original">$79.98</span>
+          </div>
+          <p class="price-save">Save 50% — Today Only</p>
+        </div>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>Targeted Arch Compression</strong> — Relieves plantar fascia tension exactly where it hurts</li>
+        <li><strong>Copper-Infused Fabric</strong> — Naturally antimicrobial, moisture-wicking, reduces odor</li>
+        <li><strong>Graduated 20-30mmHg Support</strong> — Medical-grade compression to reduce inflammation</li>
+        <li><strong>Wear All Day or Night</strong> — Thin enough for shoes, supportive enough for sleep</li>
+        <li><strong>2-Pair Pack</strong> — One to wear, one to wash. Never miss a day of relief.</li>
+      </ul>
+
+      <div class="guarantee">
+        <span class="guarantee-icon">🛡️</span>
+        <div>
+          <strong>90-Day Pain-Free Guarantee</strong><br>
+          <span style="font-size:.82rem;color:var(--gray-600)">Wear them for 90 days. If your morning heel pain hasn't significantly improved, we'll refund every cent — no questions asked.</span>
+        </div>
+      </div>
+
+      <div class="scarcity-bar">
+        <span class="scarcity-dot"></span>
+        <span>⚠️ Only 14 pairs left at this price — offer resets in <span id="countdown">09:42</span></span>
+      </div>
+
+      <button class="btn btn-accent btn-lg btn-arrow" onclick="goToStep('bump')">
+        Add to Cart — $39.99
+      </button>
+      <p class="text-sm" style="text-align:center;margin-top:10px">Free shipping • No hidden fees • Cancel anytime</p>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar" style="background:#dbeafe;color:#2563eb">L</div>
+        <div>
+          <div class="testimonial-name">Lisa M.</div>
+          <div class="testimonial-role">Registered Nurse, 12-hr shifts</div>
+          <div class="stars" style="margin-top:2px">★★★★★</div>
+        </div>
+      </div>
+      <p class="testimonial-text">
+        "After 3 years of dreading my morning walk to the bathroom, I finally don't limp anymore. I wear these under my scrubs during 12-hour shifts and my feet don't ache at all. My podiatrist actually asked what I was using because she wanted to recommend it to other patients."
+      </p>
+      <p style="font-size:.78rem;color:var(--green);margin-top:8px">✓ Verified Purchase</p>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 3: BUMP ==================== -->
+  <div class="step" id="step-bump">
+    <div class="card-lg" style="margin-top:0">
+      <h2>Wait — Supercharge Your Relief For Pennies A Day</h2>
+      <p class="subtitle">Most people who beat plantar fasciitis use compression PLUS targeted massage. Here's the exact tool physical therapists use:</p>
+
+      <div class="bump-card selected" id="bumpCard" onclick="toggleBump()">
+        <div class="bump-header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="bump-checkbox" id="bumpCheck">✓</div>
+            <span style="font-weight:700;font-size:.95rem">YES — Add the TriggerPoint Peanut Massage Ball</span>
+          </div>
+          <span class="badge badge-amber">RECOMMENDED</span>
+        </div>
+        <div class="bump-body">
+          <div class="bump-img">🥜</div>
+          <div class="bump-info">
+            <h4>TriggerPoint Peanut Massage Ball</h4>
+            <p style="font-size:.8rem;color:var(--gray-500)">Targeted myofascial release for plantar fascia — the exact same tool used in PT clinics</p>
+            <div style="margin-top:8px">
+              <span class="bump-price">+$24.99</span>
+              <span class="bump-save" style="margin-left:6px;text-decoration:line-through">$39.99</span>
+              <span class="badge badge-green" style="margin-left:8px">Save $15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:12px;background:var(--gray-50);border-radius:10px;margin:12px 0">
+        <p style="font-size:.82rem;color:var(--gray-600);line-height:1.5">
+          <strong>💡 Why this works:</strong> Compression socks reduce inflammation throughout the day. But the plantar fascia also develops trigger points — tight knots that need manual release. Rolling the peanut ball under your arch for 2 minutes breaks up those adhesions. <em>Compression + release = the complete protocol.</em>
+        </p>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn btn-ghost" style="flex:1" onclick="goToStep('checkout')">
+          No thanks, just the socks
+        </button>
+        <button class="btn btn-accent" style="flex:1" onclick="goToStep('upsell')">
+          Add to Order → $64.98
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 4: UPSELL ==================== -->
+  <div class="step" id="step-upsell">
+    <div class="card-lg" style="margin-top:0">
+      <span class="badge badge-red" style="margin-bottom:12px">🔥 ONE-TIME OFFER</span>
+      <h2>Want to Fix This For Good?</h2>
+      <p class="subtitle">The socks handle daytime pain. But true healing happens while you sleep. This is the complete system podiatrists prescribe:</p>
+
+      <div class="upsell-comparison">
+        <div class="upsell-option basic">
+          <h4 style="font-size:.95rem;margin-bottom:4px">Your Cart</h4>
+          <p style="font-size:.8rem;color:var(--gray-500)">ArchRelief Pro Socks<br>+ Peanut Massage Ball</p>
+          <div class="upsell-opt-price">$64.98</div>
+          <ul class="upsell-items">
+            <li>✓ Daytime compression</li>
+            <li>✓ Trigger point release</li>
+            <li>✗ No nighttime correction</li>
+            <li>✗ No orthotic support</li>
+            <li>✗ No stretching protocol</li>
+            <li style="color:var(--red);font-weight:600">⚠️ Relies only on daytime relief</li>
+          </ul>
+        </div>
+        <div class="upsell-option complete">
+          <div class="upsell-badge">RECOMMENDED</div>
+          <h4 style="font-size:.95rem;margin-top:8px;margin-bottom:4px">Complete Recovery System</h4>
+          <p style="font-size:.8rem;color:var(--gray-500)">Everything you need — day & night</p>
+          <div class="upsell-opt-price">$129.99</div>
+          <p style="font-size:.78rem;color:var(--green);font-weight:600">One-time payment — save $90</p>
+          <ul class="upsell-items">
+            <li>✓ ArchRelief Pro Socks (2 pairs)</li>
+            <li>✓ Peanut Massage Ball</li>
+            <li>✓ Medical Night Splint</li>
+            <li>✓ Orthotic Insoles (pair)</li>
+            <li>✓ Professional Stretching Strap</li>
+            <li style="color:var(--green);font-weight:600">★ Same system PTs prescribe</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding:14px;background:var(--blue-light);border-radius:10px;margin:16px 0">
+        <p style="font-size:.82rem;color:var(--gray-700);line-height:1.5">
+          <strong>📚 The Science:</strong> 6 PubMed-indexed studies confirm that combining daytime arch support with nighttime splinting produces <strong>3x faster recovery</strong> than either treatment alone. The night splint keeps your plantar fascia gently stretched while you sleep — preventing the morning re-injury that makes those first steps so painful.
+        </p>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn btn-ghost" style="flex:1" onclick="goToStep('checkout')">
+          No thanks — $64.98
+        </button>
+        <button class="btn btn-primary btn-lg" style="flex:1" onclick="goToStep('checkout')">
+          Upgrade — $129.99
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 5: CHECKOUT + THANK YOU ==================== -->
+  <div class="step" id="step-checkout">
+    <div class="card-lg" style="margin-top:0">
+      <h2>Secure Checkout</h2>
+      <p class="subtitle">Your information is encrypted and never shared</p>
+
+      <div style="display:flex;align-items:center;gap:8px;margin:16px 0;padding:10px;background:var(--gray-50);border-radius:8px">
+        <span style="font-size:1.2rem">🔒</span>
+        <span style="font-size:.8rem;color:var(--gray-600)">256-bit SSL encrypted • PCI compliant</span>
+      </div>
+
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <h3 style="margin-bottom:12px">Contact Information</h3>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-input" placeholder="you@example.com" required>
+        </div>
+
+        <h3 style="margin:20px 0 12px">Shipping Address</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" class="form-input" placeholder="Lisa" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" class="form-input" placeholder="Miller" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" class="form-input" placeholder="123 Main St" required>
+        </div>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" class="form-input" placeholder="Portland" required>
+          </div>
+          <div class="form-group">
+            <label>State</label>
+            <input type="text" class="form-input" placeholder="OR" required maxlength="2">
+          </div>
+          <div class="form-group">
+            <label>ZIP</label>
+            <input type="text" class="form-input" placeholder="97201" required>
+          </div>
+        </div>
+
+        <h3 style="margin:20px 0 12px">Payment</h3>
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" class="form-input" placeholder="4242 4242 4242 4242" required pattern="[0-9\s]{16,19}">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry (MM/YY)</label>
+            <input type="text" class="form-input" placeholder="12/28" required>
+          </div>
+          <div class="form-group">
+            <label>CVC</label>
+            <input type="text" class="form-input" placeholder="123" required maxlength="4">
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <h3 style="margin-bottom:12px">Order Summary</h3>
+          <div class="order-row">
+            <span>ArchRelief Pro Socks (2-pack)</span>
+            <span>$39.99</span>
+          </div>
+          <div class="order-row" id="bumpLine">
+            <span>TriggerPoint Peanut Massage Ball</span>
+            <span>$24.99</span>
+          </div>
+          <div class="order-row" id="upsellLine" style="display:none">
+            <span>Complete Recovery System Upgrade</span>
+            <span>+$65.01</span>
+          </div>
+          <div class="order-row">
+            <span>Shipping</span>
+            <span style="color:var(--green)">FREE</span>
+          </div>
+          <div class="order-row order-total">
+            <span>Total</span>
+            <span id="orderTotal">$64.98</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-accent btn-lg" style="margin-top:20px">
+          🔒 Place Secure Order — <span id="btnTotal">$64.98</span>
+        </button>
+        <div class="trust-row" style="margin-top:12px">
+          <span>🔄 90-Day Guarantee</span>
+          <span>•</span>
+          <span>📦 Free Shipping</span>
+          <span>•</span>
+          <span>🔒 Secure Checkout</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== STEP 6: THANK YOU ==================== -->
+  <div class="step" id="step-thankyou">
+    <div class="card-lg thank-you" style="margin-top:0">
+      <div class="thank-icon">🎉</div>
+      <h1>Your Order Is Confirmed!</h1>
+      <p class="subtitle">Welcome to pain-free mornings. Here's what happens next:</p>
+
+      <div class="thank-details">
+        <div class="row">
+          <span style="color:var(--gray-500)">Order #</span>
+          <span style="font-weight:600">ARP-<span id="orderNum">28471</span></span>
+        </div>
+        <div class="row">
+          <span style="color:var(--gray-500)">Total Charged</span>
+          <span style="font-weight:700;color:var(--green)" id="chargedTotal">$64.98</span>
+        </div>
+        <div class="row">
+          <span style="color:var(--gray-500)">Estimated Delivery</span>
+          <span style="font-weight:600">3-5 Business Days</span>
+        </div>
+        <div class="row">
+          <span style="color:var(--gray-500)">Tracking</span>
+          <span style="font-weight:600">Emailed within 24 hrs</span>
+        </div>
+      </div>
+
+      <div style="text-align:left;margin-top:20px">
+        <h3>📋 What To Expect</h3>
+        <div class="solution-item">
+          <div class="solution-icon">📧</div>
+          <div class="solution-text">
+            <h4>Confirmation email sent</h4>
+            <p>Includes your receipt, tracking info, and our "First Week Protocol" guide</p>
+          </div>
+        </div>
+        <div class="solution-item">
+          <div class="solution-icon">📦</div>
+          <div class="solution-text">
+            <h4>Ships within 24 hours</h4>
+            <p>Your ArchRelief Pro system will be on its way tomorrow</p>
+          </div>
+        </div>
+        <div class="solution-item">
+          <div class="solution-icon">🦶</div>
+          <div class="solution-text">
+            <h4>Start feeling relief in 3-5 days</h4>
+            <p>Most users report noticeable improvement within the first week</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guarantee" style="margin-top:20px;justify-content:center">
+        <span class="guarantee-icon">🛡️</span>
+        <div>
+          <strong>Remember: 90-Day Money-Back Guarantee</strong><br>
+          <span style="font-size:.82rem;color:var(--gray-600)">If your morning heel pain isn't significantly better within 90 days, we'll refund every cent.</span>
+        </div>
+      </div>
+
+      <p style="margin-top:24px;font-size:.85rem;color:var(--gray-500)">
+        Questions? Email support@archreliefpro.com<br>
+        Or call (888) 555-ARCH
+      </p>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-header">
+        <div class="testimonial-avatar" style="background:#d1fae5;color:#16a34a">J</div>
+        <div>
+          <div class="testimonial-name">James R.</div>
+          <div class="testimonial-role">Warehouse Supervisor, 55</div>
+          <div class="stars" style="margin-top:2px">★★★★★</div>
+        </div>
+      </div>
+      <p class="testimonial-text">
+        "I was skeptical about buying medical stuff online, but my podiatrist quoted me $2,800 for custom orthotics and PT sessions. I figured $129 was worth a shot. Three weeks later I canceled the podiatrist appointment. The night splint took a couple nights to get used to, but now I sleep through the night and wake up without pain for the first time in 4 years."
+      </p>
+      <p style="font-size:.78rem;color:var(--green);margin-top:8px">✓ Verified Purchase • Complete Recovery System</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2026 ArchRelief Pro. All rights reserved.</p>
+    <p style="margin-top:4px">
+      <a href="#">Privacy Policy</a> • <a href="#">Terms of Service</a> • <a href="#">Refund Policy</a>
+    </p>
+    <p style="margin-top:8px;font-size:.7rem">
+      * These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary. Consult your physician before beginning any new treatment regimen.
+    </p>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // State
+  let state = {
+    step: 'landing',
+    bump: true,
+    upsell: false,
+    total: 64.98
+  };
+
+  function updateTotal() {
+    let t = 39.99;
+    if (state.bump) t += 24.99;
+    if (state.upsell) t = 129.99; // upsell overrides (includes everything)
+    state.total = t;
+    const fmt = '$' + t.toFixed(2);
+    const totalEls = document.querySelectorAll('#orderTotal, #btnTotal, #chargedTotal');
+    totalEls.forEach(el => { if(el) el.textContent = fmt; });
+
+    // Show/hide bump line in checkout
+    const bumpLine = document.getElementById('bumpLine');
+    const upsellLine = document.getElementById('upsellLine');
+    if(bumpLine) bumpLine.style.display = state.bump ? '' : 'none';
+    if(upsellLine) upsellLine.style.display = state.upsell ? '' : 'none';
+  }
+
+  function toggleBump() {
+    state.bump = !state.bump;
+    const card = document.getElementById('bumpCard');
+    const check = document.getElementById('bumpCheck');
+    if (state.bump) {
+      card.classList.add('selected');
+      check.textContent = '✓';
+    } else {
+      card.classList.remove('selected');
+      check.textContent = '';
+    }
+    updateTotal();
+  }
+
+  function setProgress(stepIndex) {
+    const steps = document.querySelectorAll('.progress-step');
+    steps.forEach((s, i) => {
+      s.classList.remove('done', 'active-step');
+      if (i < stepIndex) s.classList.add('done');
+      if (i === stepIndex) s.classList.add('active-step');
+    });
+  }
+
+  const stepToIndex = {landing:0, offer:1, bump:2, upsell:3, checkout:4, thankyou:5};
+
+  function goToStep(name) {
+    // Hide all steps
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    // Show target
+    const target = document.getElementById('step-' + name);
+    if (target) {
+      target.classList.add('active');
+      state.step = name;
+      const idx = stepToIndex[name] || 0;
+      setProgress(idx);
+      window.scrollTo({top: 0, behavior: 'smooth'});
+      updateTotal();
+    }
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    // Simulate processing
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Processing...';
+    btn.disabled = true;
+    setTimeout(() => {
+      document.getElementById('orderNum').textContent = 'ARP-' + Math.floor(10000 + Math.random() * 90000);
+      goToStep('thankyou');
+      btn.textContent = '🔒 Place Secure Order';
+      btn.disabled = false;
+    }, 1500);
+  }
+
+  // Countdown timer
+  function startCountdown() {
+    let total = 582; // 9:42 in seconds
+    const el = document.getElementById('countdown');
+    if (!el) return;
+    const tick = () => {
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+      total--;
+      if (total < 0) total = 582; // reset
+      setTimeout(tick, 1000);
+    };
+    tick();
+  }
+
+  // Init
+  updateTotal();
+  startCountdown();
+</script>
+</body>
+</html>

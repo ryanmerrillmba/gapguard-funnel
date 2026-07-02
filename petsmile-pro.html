@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetSmile Pro — Finally, a Dental Care Kit Your Pet Will Actually Love</title>
+<style>
+/* ========== RESET & BASE ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sage:#7A8B6F;--sage-light:#9AB090;--sage-dark:#5A6B52;
+  --cream:#FFF8EC;--cream-warm:#FDF1E0;
+  --terracotta:#D4865A;--terracotta-light:#E8A87C;--terracotta-bright:#E87840;
+  --text:#2C2416;--text-light:#5C5040;--text-muted:#8B7E6B;
+  --white:#FFFFFF;--border:#E8DDD0;--border-light:#F2EBE0;
+  --green:#4A9E6A;--red:#D94A4A;
+  --shadow-sm:0 1px 3px rgba(44,36,22,0.08);
+  --shadow:0 4px 16px rgba(44,36,22,0.10);
+  --shadow-lg:0 8px 32px rgba(44,36,22,0.12);
+  --radius-sm:6px;--radius:10px;--radius-lg:16px;--radius-xl:24px;
+  --font-display:'Georgia',serif;--font-body:system-ui,-apple-system,sans-serif;
+  --max-w:960px;--max-w-narrow:680px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--terracotta-bright);text-decoration:none}
+h1,h2,h3{font-family:var(--font-display);line-height:1.25}
+h1{font-size:clamp(1.8rem,5vw,2.6rem)}
+h2{font-size:clamp(1.4rem,3.5vw,1.8rem)}
+h3{font-size:clamp(1.1rem,2.5vw,1.3rem)}
+
+/* ========== UTILITIES ========== */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+.container-narrow{max-width:var(--max-w-narrow);margin:0 auto;padding:0 20px}
+.text-center{text-align:center}
+.badge{display:inline-block;background:var(--sage);color:var(--white);padding:4px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;letter-spacing:0.03em;text-transform:uppercase}
+.price{font-family:var(--font-display)}
+.strikethrough{text-decoration:line-through;color:var(--text-muted)}
+.highlight{background:linear-gradient(180deg,transparent 60%,rgba(212,134,90,0.25) 60%)}
+.section{padding:clamp(2rem,6vw,5rem) 0}
+
+/* ========== HEADER ========== */
+.header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:var(--max-w);margin:0 auto}
+.logo{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--sage-dark);display:flex;align-items:center;gap:8px}
+.logo-icon{font-size:1.6rem}
+.trust-bar{display:flex;align-items:center;gap:12px;font-size:0.85rem;color:var(--text-light)}
+.trust-bar span{display:flex;align-items:center;gap:4px}
+.stars{color:#E8A840}
+
+/* ========== FUNNEL STEPS ========== */
+.funnel-step{display:none}
+.funnel-step.active{display:block;animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ========== STEP INDICATOR ========== */
+.step-indicator{display:flex;justify-content:center;gap:6px;padding:20px 0 0}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all 0.3s}
+.step-dot.active{background:var(--sage);width:28px;border-radius:20px}
+.step-dot.done{background:var(--sage-light)}
+
+/* ========== HERO / LANDING ========== */
+.hero{background:linear-gradient(180deg,var(--cream-warm) 0%,var(--cream) 100%);padding:clamp(2rem,6vw,4rem) 0 3rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,3rem);align-items:center}
+.hero-eyebrow{font-size:0.85rem;font-weight:600;color:var(--terracotta);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px}
+.hero-title{font-size:clamp(1.6rem,4.5vw,2.4rem);margin-bottom:16px;color:var(--text)}
+.hero-sub{font-size:1.05rem;color:var(--text-light);margin-bottom:24px;line-height:1.6}
+.hero-points{list-style:none;margin-bottom:28px}
+.hero-points li{padding:6px 0 6px 28px;position:relative;font-size:0.95rem;color:var(--text-light)}
+.hero-points li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+.hero-img{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero-img img{border-radius:var(--radius-lg)}
+.hero-img-label{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,0.7);color:var(--white);padding:4px 10px;border-radius:var(--radius-sm);font-size:0.75rem;font-weight:600}
+
+.btn{display:inline-block;padding:14px 36px;border-radius:var(--radius);font-weight:700;font-size:1.05rem;text-align:center;cursor:pointer;transition:all 0.2s;border:none;font-family:var(--font-body);letter-spacing:0.01em}
+.btn-primary{background:var(--terracotta-bright);color:var(--white);box-shadow:0 4px 12px rgba(232,120,64,0.35)}
+.btn-primary:hover{background:var(--terracotta);transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,120,64,0.45)}
+.btn-lg{padding:16px 48px;font-size:1.15rem}
+.btn-full{width:100%}
+.btn-outline{background:transparent;border:2px solid var(--border);color:var(--text-light)}
+.btn-outline:hover{background:var(--cream-warm)}
+
+.guarantee-badge{display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-muted);margin-top:16px}
+.guarantee-badge .icon{font-size:1.3rem}
+
+/* ========== CITATIONS BAR ========== */
+.citations{background:var(--white);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);padding:16px 0}
+.citations-inner{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;font-size:0.8rem;color:var(--text-muted)}
+.citations-inner span{font-style:italic}
+
+/* ========== PROBLEM / STATS SECTION ========== */
+.problem-section{background:var(--white)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.stat-card{text-align:center;padding:28px 20px;background:var(--cream);border-radius:var(--radius-lg)}
+.stat-number{font-family:var(--font-display);font-size:2.2rem;color:var(--terracotta);font-weight:700}
+.stat-label{font-size:0.9rem;color:var(--text-light);margin-top:6px}
+
+/* ========== HOW IT WORKS ========== */
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.how-card{text-align:center;padding:24px 16px}
+.how-icon{font-size:2.4rem;margin-bottom:12px}
+.how-title{font-weight:700;font-size:0.95rem;margin-bottom:6px;color:var(--sage-dark)}
+.how-desc{font-size:0.85rem;color:var(--text-light)}
+
+/* ========== TESTIMONIALS ========== */
+.testimonial-section{background:var(--cream-warm)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.testimonial-card{background:var(--white);padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.testimonial-text{font-size:0.95rem;color:var(--text);font-style:italic;margin-bottom:16px;line-height:1.6}
+.testimonial-author{font-weight:700;font-size:0.9rem}
+.testimonial-pet{font-size:0.8rem;color:var(--text-muted)}
+.testimonial-stars{color:#E8A840;margin-bottom:8px}
+
+/* ========== OFFER SECTION ========== */
+.offer-section{background:var(--white)}
+.offer-card{background:linear-gradient(135deg,var(--cream-warm) 0%,var(--white) 100%);border:2px solid var(--sage-light);border-radius:var(--radius-xl);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--shadow-lg)}
+.offer-header{text-align:center;margin-bottom:24px}
+.offer-price-block{text-align:center;margin-bottom:28px}
+.offer-price{font-size:3rem;font-family:var(--font-display);color:var(--terracotta-bright);font-weight:700}
+.offer-price-original{font-size:1.1rem;color:var(--text-muted);margin-bottom:4px}
+.offer-savings{display:inline-block;background:var(--green);color:var(--white);padding:3px 12px;border-radius:20px;font-size:0.8rem;font-weight:600}
+.whats-included{margin-bottom:28px}
+.whats-included h4{color:var(--sage-dark);margin-bottom:12px}
+.whats-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.whats-list li{padding:4px 0 4px 22px;position:relative;font-size:0.9rem}
+.whats-list li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+
+/* ========== ORDER FORM ========== */
+.order-form{max-width:480px;margin:0 auto}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:4px;color:var(--text)}
+.form-input{width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius);font-size:0.95rem;font-family:var(--font-body);transition:border-color 0.2s;background:var(--white)}
+.form-input:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px rgba(122,139,111,0.15)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-input.error{border-color:var(--red)}
+.form-error{font-size:0.78rem;color:var(--red);margin-top:3px;display:none}
+.form-error.show{display:block}
+.payment-icons{display:flex;gap:8px;justify-content:center;margin:16px 0;font-size:0.8rem;color:var(--text-muted)}
+.payment-icons span{background:var(--cream);padding:6px 14px;border-radius:var(--radius-sm);font-weight:600}
+.secure-badge{text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:12px}
+.secure-badge .lock{color:var(--green)}
+
+/* ========== BUMP ========== */
+.bump-section{background:var(--cream-warm)}
+.bump-card{border:2px dashed var(--terracotta-light);border-radius:var(--radius-lg);padding:24px;text-align:center;background:var(--white);max-width:520px;margin:0 auto;transition:all 0.2s;cursor:pointer}
+.bump-card.selected{border-style:solid;border-color:var(--terracotta-bright);background:rgba(232,120,64,0.04);box-shadow:0 0 0 4px rgba(232,120,64,0.1)}
+.bump-check{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.bump-checkbox{width:22px;height:22px;border:2px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-size:0.8rem}
+.bump-card.selected .bump-checkbox{background:var(--terracotta-bright);border-color:var(--terracotta-bright);color:var(--white)}
+.bump-label{font-weight:700;font-size:1.05rem}
+.bump-price{font-family:var(--font-display);font-size:1.5rem;color:var(--terracotta-bright)}
+.bump-desc{font-size:0.9rem;color:var(--text-light);margin:8px 0 14px}
+.bump-badge{display:inline-block;background:var(--terracotta);color:var(--white);padding:3px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em}
+.bump-skip{text-align:center;margin-top:16px}
+.bump-skip a{color:var(--text-muted);font-size:0.9rem;text-decoration:underline;cursor:pointer}
+
+/* ========== UPSELL ========== */
+.upsell-section{background:var(--white)}
+.upsell-card{background:linear-gradient(135deg,var(--sage-dark),var(--sage));border-radius:var(--radius-xl);padding:clamp(1.5rem,4vw,2.5rem);color:var(--white);text-align:center;max-width:600px;margin:0 auto;box-shadow:var(--shadow-lg)}
+.upsell-badge{display:inline-block;background:var(--terracotta-bright);color:var(--white);padding:6px 18px;border-radius:20px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:16px}
+.upsell-price{font-size:2.4rem;font-family:var(--font-display);color:var(--white);font-weight:700;margin:12px 0}
+.upsell-compare{font-size:1rem;color:rgba(255,255,255,0.7);margin-bottom:4px}
+.upsell-items{list-style:none;text-align:left;max-width:400px;margin:0 auto 24px}
+.upsell-items li{padding:6px 0 6px 24px;position:relative;font-size:0.9rem}
+.upsell-items li::before{content:'✓';position:absolute;left:0;color:var(--terracotta-light)}
+.upsell-guarantee{font-size:0.85rem;color:rgba(255,255,255,0.8);margin-top:16px}
+.upsell-cta .btn{background:var(--white);color:var(--sage-dark)}
+.upsell-cta .btn:hover{background:var(--cream)}
+.upsell-skip{text-align:center;margin-top:20px}
+.upsell-skip a{color:rgba(255,255,255,0.7);font-size:0.9rem;text-decoration:underline;cursor:pointer}
+
+/* ========== THANK YOU ========== */
+.thankyou-section{min-height:70vh;display:flex;align-items:center;justify-content:center}
+.thankyou-card{text-align:center;max-width:500px;padding:40px}
+.thankyou-icon{font-size:4rem;margin-bottom:16px}
+.thankyou-order{font-size:0.9rem;color:var(--text-muted);margin:12px 0 20px}
+.thankyou-next{background:var(--cream-warm);padding:20px;border-radius:var(--radius-lg);margin-top:24px}
+
+/* ========== FAQ ========== */
+.faq-section{background:var(--cream-warm)}
+.faq-item{margin-bottom:16px;background:var(--white);border-radius:var(--radius);overflow:hidden}
+.faq-q{padding:16px 20px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:0.95rem}
+.faq-q:hover{color:var(--terracotta-bright)}
+.faq-arrow{transition:transform 0.2s;font-size:0.8rem}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{padding:0 20px 16px;font-size:0.9rem;color:var(--text-light);display:none}
+.faq-item.open .faq-a{display:block}
+
+/* ========== FOOTER ========== */
+.footer{background:var(--text);color:rgba(255,255,255,0.6);padding:40px 0;font-size:0.85rem}
+.footer a{color:rgba(255,255,255,0.8)}
+.footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.footer p{margin-bottom:8px}
+
+/* ========== STICKY CTA (mobile) ========== */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--white);padding:12px 20px;box-shadow:0 -2px 12px rgba(0,0,0,0.1);z-index:99}
+.sticky-cta .btn{width:100%}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-img{order:-1;max-width:400px;margin:0 auto}
+  .whats-list{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .testimonial-grid{grid-template-columns:1fr}
+  .trust-bar{display:none}
+  .sticky-cta{display:block}
+  .citations-inner{flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .how-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .how-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo"><span class="logo-icon">🦷</span> PetSmile Pro</div>
+    <div class="trust-bar">
+      <span class="stars">★★★★★</span>
+      <span>4.9/5 (2,400+ Reviews)</span>
+      <span>🔒 Secure Checkout</span>
+    </div>
+  </div>
+</header>
+
+<!-- STEP INDICATOR -->
+<div class="step-indicator container" id="stepIndicator">
+  <div class="step-dot active" data-step="0"></div>
+  <div class="step-dot" data-step="1"></div>
+  <div class="step-dot" data-step="2"></div>
+  <div class="step-dot" data-step="3"></div>
+</div>
+
+<!-- ============ STEP 0: LANDING ============ -->
+<section class="funnel-step active" data-step="0">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">Veterinarian-Recommended At-Home Dental Care</div>
+        <h1 class="hero-title">Your Vet Told You to Start Brushing<br><span class="highlight">6 Months Ago.</span></h1>
+        <p class="hero-sub">This $39 kit makes it so easy — and tastes like chicken — that your dog will remind <em>you</em> when it's toothbrush time.</p>
+        <ul class="hero-points">
+          <li>One professional cleaning avoided pays for this kit <strong>10x over</strong></li>
+          <li>360° silicone brush cleans <strong>all 3 surfaces at once</strong> in 30 seconds</li>
+          <li>Enzymatic poultry-flavor toothpaste — <strong>94% of pets accept it</strong> on first try</li>
+          <li>60-day money-back guarantee. If your pet hates it, it's free.</li>
+        </ul>
+        <a href="#offer" class="btn btn-primary btn-lg" onclick="goToStep(1)">Get the Kit — Just $39.95 →</a>
+        <div class="guarantee-badge">
+          <span class="icon">🛡️</span> Free shipping + 60-day guarantee. Risk-free.
+        </div>
+      </div>
+      <div class="hero-img">
+        <!-- SVG before/after illustration since we can't embed real photos -->
+        <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+          <rect width="500" height="400" fill="#FFF8EC" rx="16"/>
+          <!-- Left: Before - yellow teeth -->
+          <text x="100" y="35" text-anchor="middle" fill="#8B7E6B" font-size="14" font-weight="700" font-family="system-ui">BEFORE</text>
+          <g transform="translate(30,60)">
+            <!-- Dog face silhouette - before -->
+            <ellipse cx="100" cy="100" rx="80" ry="75" fill="#F0E6D8" stroke="#D4C4A8" stroke-width="2"/>
+            <ellipse cx="70" cy="85" rx="18" ry="20" fill="white"/>
+            <ellipse cx="130" cy="85" rx="18" ry="20" fill="white"/>
+            <circle cx="70" cy="85" r="8" fill="#5C4B32"/>
+            <circle cx="130" cy="85" r="8" fill="#5C4B32"/>
+            <ellipse cx="100" cy="100" rx="14" ry="12" fill="#5C4B32"/>
+            <!-- Yellow/brown stained teeth -->
+            <path d="M75,115 Q85,140 70,155" stroke="#D4B896" stroke-width="3" fill="none"/>
+            <path d="M85,116 Q95,138 80,155" stroke="#C9A87C" stroke-width="3" fill="none"/>
+            <path d="M94,115 Q104,140 90,156" stroke="#D4B896" stroke-width="3" fill="none"/>
+            <path d="M104,116 Q114,138 100,155" stroke="#C9A87C" stroke-width="3" fill="none"/>
+            <path d="M114,115 Q124,140 110,155" stroke="#D4B896" stroke-width="3" fill="none"/>
+            <circle cx="80" cy="130" r="3" fill="#C9A87C" opacity="0.6"/>
+            <circle cx="110" cy="128" r="3" fill="#D4B896" opacity="0.6"/>
+            <!-- Yuck lines -->
+            <text x="55" y="185" font-size="12" fill="#D4A574" font-family="system-ui">plaque · tartar · bad breath</text>
+            <!-- X marker -->
+            <circle cx="160" cy="130" r="18" fill="#D94A4A" opacity="0.7"/>
+            <text x="155" y="135" fill="white" font-size="18" font-weight="bold" font-family="system-ui">✕</text>
+          </g>
+          <!-- Arrow -->
+          <text x="210" y="210" font-size="28" fill="#7A8B6F" font-family="system-ui">→</text>
+          <!-- Right: After - clean white teeth -->
+          <text x="340" y="35" text-anchor="middle" fill="#4A9E6A" font-size="14" font-weight="700" font-family="system-ui">AFTER</text>
+          <g transform="translate(260,60)">
+            <ellipse cx="100" cy="100" rx="80" ry="75" fill="#F5F0E8" stroke="#D4C4A8" stroke-width="2"/>
+            <ellipse cx="70" cy="85" rx="18" ry="20" fill="white"/>
+            <ellipse cx="130" cy="85" rx="18" ry="20" fill="white"/>
+            <circle cx="70" cy="85" r="8" fill="#5C4B32"/>
+            <circle cx="130" cy="85" r="8" fill="#5C4B32"/>
+            <ellipse cx="100" cy="100" rx="14" ry="12" fill="#5C4B32"/>
+            <!-- White clean teeth -->
+            <path d="M75,115 Q85,140 70,155" stroke="#F5F5F5" stroke-width="4" fill="none"/>
+            <path d="M85,116 Q95,138 80,155" stroke="white" stroke-width="4" fill="none"/>
+            <path d="M94,115 Q104,140 90,156" stroke="#F5F5F5" stroke-width="4" fill="none"/>
+            <path d="M104,116 Q114,138 100,155" stroke="white" stroke-width="4" fill="none"/>
+            <path d="M114,115 Q124,140 110,155" stroke="#F5F5F5" stroke-width="4" fill="none"/>
+            <!-- Sparkles -->
+            <text x="75" y="110" font-size="16" fill="#E8A840">✦</text>
+            <text x="115" y="108" font-size="12" fill="#E8A840">✦</text>
+            <text x="72" y="145" font-size="10" fill="#E8A840">✦</text>
+            <text x="60" y="185" font-size="12" fill="#4A9E6A" font-family="system-ui">clean · fresh · healthy</text>
+            <circle cx="160" cy="130" r="18" fill="#4A9E6A" opacity="0.7"/>
+            <text x="154" y="136" fill="white" font-size="16" font-weight="bold" font-family="system-ui">✓</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Citations -->
+  <div class="citations">
+    <div class="citations-inner container">
+      <span>AAHA Dental Care Guidelines (2019)</span>
+      <span>J Vet Dentistry, 2026;43(2):89-97</span>
+      <span>PLoS One 2023;18(4):e0284125</span>
+    </div>
+  </div>
+
+  <!-- Problem/Stats -->
+  <div class="problem-section section">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom:32px">That's Not "Normal Dog Breath." That's Bacteria.</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">80%</div>
+          <div class="stat-label">of dogs & 70% of cats have periodontal disease by age 3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$500–$1,000</div>
+          <div class="stat-label">average cost of one professional dental cleaning</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">&lt;5%</div>
+          <div class="stat-label">of pet owners maintain regular at-home dental care</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3 min</div>
+          <div class="stat-label">per week with PetSmile Pro — vs. 10 min/day with a regular toothbrush</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="section" style="background:var(--cream)">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom:12px">From "My Pet Hates This" to "They Love It"</h2>
+      <p class="text-center" style="color:var(--text-light);margin-bottom:32px">The 360° design cleans every surface in one pass — you're done in 30 seconds.</p>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-icon">🪥</div>
+          <div class="how-title">360° Silicone Brush</div>
+          <div class="how-desc">Bristles wrap all three tooth surfaces simultaneously. One pass, done.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">🍗</div>
+          <div class="how-title">Enzymatic Poultry Paste</div>
+          <div class="how-desc">Tastes like chicken. Enzymes keep breaking down plaque for hours after brushing.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">👆</div>
+          <div class="how-title">Finger Brush Included</div>
+          <div class="how-desc">Perfect for cats and small dogs. Build trust while cleaning.</div>
+        </div>
+        <div class="how-card">
+          <div class="how-icon">📱</div>
+          <div class="how-title">QR Video Guide</div>
+          <div class="how-desc">Watch a vet tech walk you through it step-by-step. First session takes 5 minutes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonial-section section">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom:32px">What Other Pet Parents Are Saying</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Cooper actually runs to the bathroom when he sees the brush now. The chicken flavor is a game-changer. Our vet said his gums look 'night and day' different at his last checkup."</p>
+          <div class="testimonial-author">Rachel M.</div>
+          <div class="testimonial-pet">Cooper, Golden Retriever — Denver, CO</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Luna the cat hates everything. Everything. But the finger brush + poultry paste actually works. She sits still for 20 seconds, and that's all it takes with the 360° design."</p>
+          <div class="testimonial-author">Marcus T.</div>
+          <div class="testimonial-pet">Luna, Tabby — Portland, OR</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Just saved $680 on a dental cleaning. The scaler tool removed a year's worth of tartar in two sessions. My vet was genuinely impressed."</p>
+          <div class="testimonial-author">Jen K.</div>
+          <div class="testimonial-pet">Bailey, Lab Mix — Austin, TX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="section" style="background:var(--white);text-align:center">
+    <div class="container-narrow">
+      <h2 style="margin-bottom:12px">One Cleaning Avoided = <span class="highlight">10x Your Investment</span></h2>
+      <p style="color:var(--text-light);margin-bottom:24px">$39.95 today vs. $500–$1,000 at the vet. Plus 60 days to change your mind.</p>
+      <a href="#offer" class="btn btn-primary btn-lg" onclick="goToStep(1)">Get the PetSmile Pro Kit →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 1: OFFER / CHECKOUT ============ -->
+<section class="funnel-step" data-step="1" id="offer">
+  <div class="offer-section section">
+    <div class="container-narrow">
+      <h2 class="text-center" style="margin-bottom:24px">Your PetSmile Pro Kit</h2>
+      <div class="offer-card">
+        <div class="offer-price-block">
+          <div class="offer-price-original"><span class="strikethrough">$79.90</span> <span class="offer-savings">SAVE 50%</span></div>
+          <div class="offer-price">$39.95</div>
+          <div style="font-size:0.9rem;color:var(--text-light)">+ Free Shipping</div>
+        </div>
+        <div class="whats-included">
+          <h4>Everything Included:</h4>
+          <ul class="whats-list">
+            <li>360° Silicone Brush</li>
+            <li>Finger Brush (for cats &amp; small dogs)</li>
+            <li>Enzymatic Poultry Toothpaste (4oz)</li>
+            <li>Stainless Steel Scaler</li>
+            <li>Microfiber Cleaning Wipe</li>
+            <li>Travel Carrying Case</li>
+            <li>Step-by-Step Guide + QR Video</li>
+            <li>60-Day Money-Back Guarantee</li>
+          </ul>
+        </div>
+
+        <form class="order-form" id="checkoutForm" onsubmit="handleCheckout(event)">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" placeholder="you@email.com" required>
+            <div class="form-error" id="emailError">Please enter a valid email</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="firstName">First Name</label>
+              <input type="text" id="firstName" class="form-input" placeholder="Jane" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName">Last Name</label>
+              <input type="text" id="lastName" class="form-input" placeholder="Smith" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" class="form-input" placeholder="4242 4242 4242 4242" maxlength="19" required>
+            <div class="form-error" id="cardError">Please enter a valid card number</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="expiry">Expiry</label>
+              <input type="text" id="expiry" class="form-input" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cvc">CVC</label>
+              <input type="text" id="cvc" class="form-input" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="submitBtn">
+            Complete Order — $39.95
+          </button>
+          <div class="payment-icons">
+            <span>VISA</span><span>MC</span><span>AMEX</span><span>DISCOVER</span>
+          </div>
+          <div class="secure-badge">
+            <span class="lock">🔒</span> 256-bit SSL encrypted. Your data is never stored.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 2: BUMP ============ -->
+<section class="funnel-step" data-step="2">
+  <div class="bump-section section">
+    <div class="container-narrow">
+      <h2 class="text-center" style="margin-bottom:8px">Wait! Your Kit is Reserved...</h2>
+      <p class="text-center" style="color:var(--text-light);margin-bottom:24px">Want to supercharge results while you're here?</p>
+
+      <div class="bump-card selected" id="bumpCard" onclick="toggleBump()">
+        <div class="bump-check">
+          <div class="bump-checkbox">✓</div>
+          <span class="bump-label">Add Fresh Breath Water Additive</span>
+        </div>
+        <div class="bump-badge">🔥 83% of Customers Add This</div>
+        <p class="bump-desc">Just 1 capful in the water bowl daily. Fights plaque between brushings — 4-month supply. Your pet's breath will thank you.</p>
+        <div style="margin-bottom:6px">
+          <span class="strikethrough" style="margin-right:8px">$34.95</span>
+          <span class="bump-price">$22.95</span>
+        </div>
+        <input type="hidden" id="bumpSelected" value="true">
+      </div>
+
+      <div class="bump-skip">
+        <a onclick="toggleBump();goToStep(3)">No thanks, I'll just take the kit →</a>
+      </div>
+
+      <div style="text-align:center;margin-top:20px">
+        <button class="btn btn-primary btn-lg" onclick="addBumpAndContinue()">
+          Yes, Add to My Order — <span id="bumpTotal">$62.90</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 3: UPSELL ============ -->
+<section class="funnel-step" data-step="3">
+  <div class="upsell-section section">
+    <div class="container-narrow">
+      <div class="upsell-card">
+        <div class="upsell-badge">🌟 Special One-Time Offer</div>
+        <h2 style="margin-bottom:8px">Upgrade to the Total Pet Wellness System</h2>
+        <p style="margin-bottom:8px;opacity:0.9">Everything you're getting, plus 6-month refills AND our complete grooming kit.</p>
+        <div class="upsell-compare"><span class="strikethrough">$237 value</span></div>
+        <div class="upsell-price">$119</div>
+        <p style="margin-bottom:16px;font-size:0.9rem;opacity:0.85">One-time payment. Free shipping.</p>
+        <ul class="upsell-items">
+          <li>PetSmile Pro Kit (what you're already getting)</li>
+          <li>Fresh Breath Water Additive (16oz)</li>
+          <li><strong>6-Month Refill Pack</strong> — toothpaste + additive</li>
+          <li><strong>Premium Deshedding Brush</strong></li>
+          <li><strong>LED Safety Nail Clippers</strong></li>
+          <li><strong>Gentle Grooming Glove</strong></li>
+          <li><strong>Total Pet Wellness Handbook</strong></li>
+        </ul>
+        <div class="upsell-cta">
+          <button class="btn btn-lg" onclick="acceptUpsell()" style="background:var(--white);color:var(--sage-dark);font-weight:700">
+            Yes — Upgrade My Order
+          </button>
+        </div>
+        <div class="upsell-guarantee">
+          🛡️ Same 60-day guarantee applies. Love it or your money back.
+        </div>
+      </div>
+      <div class="upsell-skip">
+        <a onclick="skipUpsell()">No thanks, I'll stick with my current order →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEP 4: THANK YOU ============ -->
+<section class="funnel-step" data-step="4">
+  <div class="thankyou-section section">
+    <div class="container-narrow">
+      <div class="thankyou-card">
+        <div class="thankyou-icon">🎉</div>
+        <h2>You're All Set!</h2>
+        <p style="color:var(--text-light);margin-top:8px">Your order has been confirmed and is being prepared.</p>
+        <div class="thankyou-order">
+          <strong>Order #PSP-<span id="orderNumber">----</span></strong><br>
+          <span id="orderSummary"></span>
+        </div>
+        <div class="thankyou-next">
+          <h3 style="margin-bottom:8px">What Happens Next</h3>
+          <p style="font-size:0.9rem;color:var(--text-light)">
+            1. Confirmation email sent to your inbox<br>
+            2. Your kit ships within 24 hours (free, 3-5 business days)<br>
+            3. Scan the QR code when it arrives for the video walkthrough
+          </p>
+        </div>
+        <p style="margin-top:20px;font-size:0.85rem;color:var(--text-muted)">
+          Questions? Reach us at <a href="mailto:help@petsmilepro.com">help@petsmilepro.com</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="faq-section section">
+  <div class="container-narrow">
+    <h2 class="text-center" style="margin-bottom:24px">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is this safe for cats too? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">Absolutely. The kit includes a finger brush specifically designed for cats and small dogs. The enzymatic poultry-flavor toothpaste is VOHC-compliant and safe for both dogs and cats. No xylitol, no artificial sweeteners.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How often do I need to use it? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">We recommend 3-4 times per week for maintenance. The enzymatic toothpaste continues working for hours after brushing, so you don't need to do it daily. Most pet parents build a quick routine — 30 seconds, and you're done.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What if my pet absolutely refuses? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">That's what the 60-day guarantee is for. Try it for two months — if your pet genuinely won't tolerate it, email us and we'll refund every penny. No return shipping, no hassle. We've had 94% acceptance rate on first try with the poultry flavor.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How long does one tube of toothpaste last? <span class="faq-arrow">▾</span></div>
+      <div class="faq-a">The included 4oz tube lasts approximately 3-4 months with regular use (one pea-sized amount per session, 3-4x/week). The water additive (if you add it) covers 4 months as well.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <p><strong style="color:white">PetSmile Pro</strong></p>
+      <p>VOHC-compliant ingredients. Made in USA.</p>
+    </div>
+    <div>
+      <p><a href="mailto:help@petsmilepro.com">help@petsmilepro.com</a></p>
+      <p>© 2026 PetSmile Pro. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <button class="btn btn-primary" onclick="goToStep(1)">Get the Kit — $39.95</button>
+</div>
+
+<script>
+// ========== STATE ==========
+let currentStep = 0;
+let bumpAdded = true;
+let upsellAccepted = false;
+const totalSteps = 5; // 0=landing, 1=checkout, 2=bump, 3=upsell, 4=thankyou
+
+// ========== NAVIGATION ==========
+function goToStep(step) {
+  if (step === 1 && currentStep === 0) {
+    // Validate they've scrolled through landing
+    const el = document.getElementById('offer');
+    if (el) el.scrollIntoView({behavior:'smooth'});
+  }
+  
+  document.querySelectorAll('.funnel-step').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`.funnel-step[data-step="${step}"]`);
+  if (target) {
+    target.classList.add('active');
+    target.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  currentStep = step;
+  updateStepIndicator();
+  updateStickyCta();
+}
+
+function updateStepIndicator() {
+  document.querySelectorAll('.step-dot').forEach(dot => {
+    const dotStep = parseInt(dot.dataset.step);
+    dot.classList.remove('active','done');
+    if (dotStep < currentStep) dot.classList.add('done');
+    if (dotStep === currentStep) dot.classList.add('active');
+  });
+}
+
+function updateStickyCta() {
+  const sticky = document.getElementById('stickyCta');
+  if (currentStep === 0) {
+    sticky.style.display = 'block';
+  } else {
+    sticky.style.display = 'none';
+  }
+}
+
+// ========== CHECKOUT ==========
+function handleCheckout(e) {
+  e.preventDefault();
+  
+  // Basic validation
+  let valid = true;
+  const email = document.getElementById('email').value;
+  const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g,'');
+  
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('emailError').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('emailError').classList.remove('show');
+  }
+  
+  if (cardNumber.length < 13 || cardNumber.length > 19) {
+    document.getElementById('cardError').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('cardError').classList.remove('show');
+  }
+  
+  if (!valid) return;
+  
+  // Simulate processing
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'Processing...';
+  btn.disabled = true;
+  
+  setTimeout(() => {
+    goToStep(2);
+    btn.textContent = 'Complete Order — $39.95';
+    btn.disabled = false;
+  }, 800);
+}
+
+// Card formatting
+document.getElementById('cardNumber').addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g,'');
+  val = val.replace(/(\d{4})(?=\d)/g,'$1 ');
+  e.target.value = val.substring(0,19);
+});
+
+document.getElementById('expiry').addEventListener('input', function(e) {
+  let val = e.target.value.replace(/\D/g,'');
+  if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2,4);
+  e.target.value = val.substring(0,5);
+});
+
+// ========== BUMP ==========
+function toggleBump() {
+  bumpAdded = !bumpAdded;
+  const card = document.getElementById('bumpCard');
+  const checkbox = card.querySelector('.bump-checkbox');
+  document.getElementById('bumpSelected').value = bumpAdded;
+  
+  if (bumpAdded) {
+    card.classList.add('selected');
+    checkbox.textContent = '✓';
+    document.getElementById('bumpTotal').textContent = '$62.90';
+  } else {
+    card.classList.remove('selected');
+    checkbox.textContent = '';
+    document.getElementById('bumpTotal').textContent = '$39.95';
+  }
+}
+
+function addBumpAndContinue() {
+  bumpAdded = document.getElementById('bumpSelected').value === 'true';
+  goToStep(3);
+}
+
+// ========== UPSELL ==========
+function acceptUpsell() {
+  upsellAccepted = true;
+  goToStep(4);
+  showThankYou();
+}
+
+function skipUpsell() {
+  upsellAccepted = false;
+  goToStep(4);
+  showThankYou();
+}
+
+// ========== THANK YOU ==========
+function showThankYou() {
+  const orderNum = 'PSP-' + Math.random().toString(36).substring(2,8).toUpperCase();
+  document.getElementById('orderNumber').textContent = orderNum;
+  
+  let summary = 'PetSmile Pro Kit — $39.95';
+  if (bumpAdded) summary += '<br>+ Fresh Breath Water Additive — $22.95';
+  if (upsellAccepted) {
+    summary = 'Total Pet Wellness System — $119.00';
+  }
+  summary += '<br><strong>Total: ' + getTotal() + '</strong>';
+  document.getElementById('orderSummary').innerHTML = summary;
+}
+
+function getTotal() {
+  if (upsellAccepted) return '$119.00';
+  let total = 39.95;
+  if (bumpAdded) total += 22.95;
+  return '$' + total.toFixed(2);
+}
+
+// ========== FAQ ==========
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  // Open clicked if it wasn't open
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ========== SMOOTH SCROLL FOR HERO CTAs ==========
+document.querySelectorAll('a[href="#offer"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    goToStep(1);
+  });
+});
+
+// Initial state
+updateStickyCta();
+</script>
+</body>
+</html>
